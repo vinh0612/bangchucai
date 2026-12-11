@@ -1,0 +1,1 @@
+Các tệp MP3 do scripts/generate-audio.mjs tạo ra sẽ được lưu tại đây. Không cần thêm API key vào thư mục này.

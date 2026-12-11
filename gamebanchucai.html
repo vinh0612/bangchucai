@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thử Tài Tìm Chữ - 29 Chữ Cái Tiếng Việt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #74c0fc 0%, #a5d8ff 48%, #b2f2bb 48%, #69db7c 100%);
+      min-height: 100vh;
+    }
+
+    /* Viền chữ hoạt hình nổi bật */
+    .cartoon-title-blue {
+      color: #1c7ed6;
+      text-shadow:
+        -3px -3px 0 #fff,
+         3px -3px 0 #fff,
+        -3px  3px 0 #fff,
+         3px  3px 0 #fff,
+         0px  5px 0 #1864ab,
+         0px  8px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .cartoon-stroke-white {
+      text-shadow:
+        -2px -2px 0 #fff,
+         2px -2px 0 #fff,
+        -2px  2px 0 #fff,
+         2px  2px 0 #fff,
+         0px  4px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Bảng gỗ hoạt hình */
+    .wood-board {
+      background: linear-gradient(180deg, #f8d49a 0%, #eab676 100%);
+      border: 5px solid #9c5a25;
+      box-shadow: 0 8px 0 #7c4316, 0 14px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .cream-panel {
+      background: linear-gradient(180deg, #fffdf7 0%, #fff3d6 100%);
+      border: 5px solid #c97a34;
+      box-shadow: inset 0 3px 0 #ffffff, 0 8px 0 #9c5a25, 0 14px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .wood-pill {
+      background: linear-gradient(180deg, #b86b28 0%, #8f4d14 100%);
+      border: 3px solid #f8d49a;
+      box-shadow: 0 4px 0 #5e3009;
+    }
+
+    /* Nút bấm 3D kiểu game thiếu nhi */
+    .btn-3d-orange {
+      background: linear-gradient(180deg, #ffd43b 0%, #f59f00 100%);
+      border: 4px solid #fff3bf;
+      box-shadow: 0 7px 0 #d9480f, 0 12px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d-orange:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #d9480f, 0 5px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-3d-green {
+      background: linear-gradient(180deg, #69db7c 0%, #2f9e44 100%);
+      border: 4px solid #d3f9d8;
+      box-shadow: 0 6px 0 #1b5e20, 0 10px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d-green:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1b5e20;
+    }
+
+    .btn-3d-purple {
+      background: linear-gradient(180deg, #b197fc 0%, #7048e8 100%);
+      border: 4px solid #e5dbff;
+      box-shadow: 0 6px 0 #4c1d95, 0 10px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d-purple:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #4c1d95;
+    }
+
+    .btn-3d-blue {
+      background: linear-gradient(180deg, #4dabf7 0%, #1c7ed6 100%);
+      border: 3px solid #d0ebff;
+      box-shadow: 0 5px 0 #1864ab, 0 8px 14px rgba(0, 0, 0, 0.2);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .btn-3d-blue:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #1864ab;
+    }
+
+    /* Bông hoa lựa chọn chữ cái (Dạng 1) */
+    .flower-btn {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, opacity 0.3s ease;
+    }
+    .flower-btn:hover:not(:disabled) {
+      transform: translateY(-5px) scale(1.05);
+    }
+    .flower-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    .flower-selected {
+      transform: translateY(-6px) scale(1.08) !important;
+      filter: drop-shadow(0 0 10px rgba(250, 176, 5, 0.95));
+    }
+
+    /* Đám mây lựa chọn tiếng (Dạng 2) */
+    .cloud-word-btn {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #e7f5ff 100%);
+      border: 3px solid #74c0fc;
+      border-radius: 9999px;
+      box-shadow: 0 5px 0 #4dabf7, 0 8px 14px rgba(28, 126, 214, 0.16);
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .cloud-word-btn:hover:not(:disabled) {
+      transform: translateY(-3px) scale(1.04);
+      background: #f0f9ff;
+    }
+    .cloud-word-selected {
+      background: linear-gradient(180deg, #fff3bf 0%, #ffd43b 100%) !important;
+      border-color: #f59f00 !important;
+      box-shadow: 0 5px 0 #d9480f, 0 8px 16px rgba(245, 159, 0, 0.35) !important;
+      transform: translateY(-4px) scale(1.05);
+    }
+    .cloud-word-correct {
+      background: linear-gradient(180deg, #b2f2bb 0%, #40c057 100%) !important;
+      border-color: #2b8a3e !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #2b8a3e !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+    .cloud-word-wrong {
+      background: linear-gradient(180deg, #ffc9c9 0%, #fa5252 100%) !important;
+      border-color: #c92a2a !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #c92a2a !important;
+      opacity: 0.65;
+    }
+    .cloud-word-dimmed {
+      opacity: 0.45;
+    }
+
+    /* Hiệu ứng rung & nảy */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeWrong 0.45s ease-in-out;
+    }
+
+    /* Pháo giấy chúc mừng */
+    .confetti-piece {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      top: -20px;
+      z-index: 60;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.9; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+  <!-- Nền cảnh quan thiên nhiên hoạt hình (mây, đồi cỏ, hàng rào, hoa) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Mặt trời & Mây trắng -->
+    <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1440 900">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4dabf7"/>
+          <stop offset="55%" stop-color="#a5d8ff"/>
+          <stop offset="100%" stop-color="#d0ebff"/>
+        </linearGradient>
+        <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8ce99a"/>
+          <stop offset="100%" stop-color="#51cf66"/>
+        </linearGradient>
+        <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#69db7c"/>
+          <stop offset="100%" stop-color="#37b24d"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyGrad)"/>
+      <!-- Cầu vồng mờ bên phải -->
+      <g opacity="0.45">
+        <path d="M 920 520 A 280 280 0 0 1 1460 520" fill="none" stroke="#ff6b6b" stroke-width="18"/>
+        <path d="M 938 520 A 262 262 0 0 1 1442 520" fill="none" stroke="#fcc419" stroke-width="18"/>
+        <path d="M 956 520 A 244 244 0 0 1 1424 520" fill="none" stroke="#51cf66" stroke-width="18"/>
+        <path d="M 974 520 A 226 226 0 0 1 1406 520" fill="none" stroke="#339af0" stroke-width="18"/>
+      </g>
+      <!-- Đám mây -->
+      <g fill="#ffffff" opacity="0.9">
+        <circle cx="210" cy="120" r="42"/><circle cx="255" cy="110" r="52"/><circle cx="305" cy="125" r="38"/>
+        <circle cx="1140" cy="130" r="38"/><circle cx="1185" cy="115" r="48"/><circle cx="1230" cy="130" r="36"/>
+        <circle cx="710" cy="95" r="30"/><circle cx="745" cy="88" r="38"/><circle cx="780" cy="98" r="28"/>
+      </g>
+      <!-- Đồi cỏ xa -->
+      <path d="M0,540 Q360,460 720,530 T1440,510 L1440,900 L0,900 Z" fill="url(#hillBack)"/>
+      <!-- Hàng rào gỗ trắng -->
+      <g fill="#fff9db" stroke="#e9ecef" stroke-width="2">
+        <rect x="40" y="515" width="18" height="75" rx="4"/>
+        <rect x="85" y="515" width="18" height="75" rx="4"/>
+        <rect x="130" y="515" width="18" height="75" rx="4"/>
+        <rect x="175" y="515" width="18" height="75" rx="4"/>
+        <rect x="25" y="535" width="185" height="12" rx="3"/>
+        <rect x="25" y="562" width="185" height="12" rx="3"/>
+
+        <rect x="1240" y="515" width="18" height="75" rx="4"/>
+        <rect x="1285" y="515" width="18" height="75" rx="4"/>
+        <rect x="1330" y="515" width="18" height="75" rx="4"/>
+        <rect x="1375" y="515" width="18" height="75" rx="4"/>
+        <rect x="1225" y="535" width="185" height="12" rx="3"/>
+        <rect x="1225" y="562" width="185" height="12" rx="3"/>
+      </g>
+      <!-- Đồi cỏ gần -->
+      <path d="M0,590 Q480,530 960,590 T1440,575 L1440,900 L0,900 Z" fill="url(#hillFront)"/>
+      <!-- Bụi hoa trang trí góc dưới -->
+      <g>
+        <circle cx="95" cy="830" r="14" fill="#ff6b6b"/><circle cx="95" cy="830" r="6" fill="#ffd43b"/>
+        <circle cx="155" cy="855" r="16" fill="#fcc419"/><circle cx="155" cy="855" r="7" fill="#fff"/>
+        <circle cx="1310" cy="835" r="15" fill="#ff8787"/><circle cx="1310" cy="835" r="6" fill="#ffd43b"/>
+        <circle cx="1365" cy="855" r="14" fill="#da77f2"/><circle cx="1365" cy="855" r="6" fill="#ffd43b"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Thanh điều khiển trên cùng -->
+  <header class="relative z-20 w-full max-w-6xl mx-auto px-3 pt-3 sm:pt-4 flex items-center justify-between gap-2">
+    <!-- Nút Về màn hình chính (ẩn ở màn hình chính) -->
+    <button id="btn-home-top" onclick="confirmReturnHome()" class="hidden btn-3d-blue text-white font-extrabold px-3 py-2 sm:px-4 sm:py-2.5 rounded-2xl flex items-center gap-1.5 text-sm sm:text-base cursor-pointer shrink-0">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+      <span class="hidden sm:inline">Trang chủ</span>
+    </button>
+    <div id="hud-spacer" class="w-10 sm:w-28"></div>
+
+    <!-- Khu vực HUD tiến trình khi đang chơi -->
+    <div id="game-hud" class="hidden flex-1 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+      <!-- Nút chuyển nhanh Màn 1 / Màn 2 -->
+      <div class="flex items-center bg-white/85 p-1 rounded-2xl border-2 border-[#c97a34] shadow-sm">
+        <button id="hud-stage1-btn" onclick="switchStage(1)" class="px-2.5 py-1 rounded-xl font-black text-xs sm:text-sm cursor-pointer transition">
+          Màn 1: Tranh
+        </button>
+        <button id="hud-stage2-btn" onclick="switchStage(2)" class="px-2.5 py-1 rounded-xl font-black text-xs sm:text-sm cursor-pointer transition">
+          Màn 2: Câu
+        </button>
+      </div>
+
+      <!-- Số câu -->
+      <div class="wood-pill text-white font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base tracking-wide shadow">
+        Lượt <span id="hud-q-num" class="text-[#ffd43b]">1</span> / 29
+      </div>
+
+      <!-- Thanh tiến trình ngôi sao -->
+      <div class="hidden md:flex items-center flex-1 max-w-[200px] bg-white/90 border-4 border-[#1c7ed6] rounded-full h-7 p-1 shadow-inner relative">
+        <div id="hud-progress-bar" class="h-full bg-gradient-to-r from-[#51cf66] to-[#2b8a3e] rounded-full transition-all duration-500" style="width: 3.4%;"></div>
+        <span class="absolute right-1 text-xl drop-shadow">⭐</span>
+      </div>
+
+      <!-- Điểm số -->
+      <div class="bg-gradient-to-b from-[#fff3bf] to-[#ffd43b] border-3 border-[#f59f00] text-[#7c2d12] font-black px-3.5 py-1.5 rounded-2xl text-sm sm:text-base flex items-center gap-1.5 shadow">
+        <span class="text-lg">⭐</span>
+        <span id="hud-score">0</span>
+      </div>
+    </div>
+
+    <!-- Nhóm nút góc trên bên phải: Gợi ý + Bật/Tắt Âm thanh -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="btn-hint-top" onclick="showHint()" title="Xem gợi ý" class="hidden btn-3d-orange text-[#7c2d12] font-black px-3 py-2 sm:px-3.5 sm:py-2 rounded-2xl flex items-center gap-1.5 text-sm sm:text-base cursor-pointer">
+        <span class="text-lg sm:text-xl leading-none">💡</span>
+        <span class="hidden sm:inline">Gợi ý</span>
+      </button>
+
+      <button id="btn-sound-toggle" onclick="toggleSound()" title="Bật / Tắt âm thanh" class="btn-3d-blue w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-white cursor-pointer">
+        <svg id="icon-sound-on" class="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <svg id="icon-sound-off" class="w-6 h-6 sm:w-7 sm:h-7 hidden" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- VÙNG NỘI DUNG CHÍNH -->
+  <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-6xl mx-auto px-3 py-3 sm:py-4">
+
+    <!-- ==================== 1. MÀN HÌNH CHÍNH (START SCREEN) ==================== -->
+    <section id="screen-start" class="w-full flex flex-col items-center justify-center text-center animate-pop">
+      <!-- Ngôi trường tiểu học nhỏ ở hậu cảnh -->
+      <div class="mb-1 sm:mb-2">
+        <svg class="w-28 h-20 sm:w-36 sm:h-24 mx-auto drop-shadow" viewBox="0 0 180 120">
+          <polygon points="90,12 25,52 155,52" fill="#ff6b6b" stroke="#c92a2a" stroke-width="3"/>
+          <rect x="35" y="52" width="110" height="58" rx="4" fill="#fff3bf" stroke="#e67700" stroke-width="3"/>
+          <circle cx="90" cy="36" r="11" fill="#fff" stroke="#1864ab" stroke-width="2.5"/>
+          <path d="M90,36 L90,29 M90,36 L95,36" stroke="#1864ab" stroke-width="2" stroke-linecap="round"/>
+          <rect x="76" y="74" width="28" height="36" rx="12" fill="#d9480f"/>
+          <rect x="48" y="66" width="18" height="18" rx="3" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/>
+          <rect x="114" y="66" width="18" height="18" rx="3" fill="#74c0fc" stroke="#1c7ed6" stroke-width="2"/>
+          <line x1="90" y1="2" x2="90" y2="14" stroke="#495057" stroke-width="3"/>
+          <polygon points="90,2 108,7 90,12" fill="#fa5252"/>
+        </svg>
+      </div>
+
+      <!-- Khung Bảng Gỗ Tiêu Đề + 2 Nhân Vật Học Sinh -->
+      <div class="relative w-full max-w-4xl flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-5">
+        <!-- Bé trai cầm kính lúp bên trái -->
+        <div class="hidden md:flex flex-col items-center animate-float shrink-0">
+          <svg class="w-40 h-48 drop-shadow-lg" viewBox="0 0 180 220">
+            <!-- Balo -->
+            <rect x="42" y="108" width="26" height="44" rx="10" fill="#339af0" stroke="#1864ab" stroke-width="3"/>
+            <!-- Thân áo trắng & quần xanh -->
+            <rect x="62" y="105" width="54" height="46" rx="12" fill="#ffffff" stroke="#ced4da" stroke-width="3"/>
+            <polygon points="89,112 83,134 89,140 95,134" fill="#fa5252"/>
+            <rect x="64" y="146" width="50" height="32" rx="8" fill="#1c7ed6" stroke="#1864ab" stroke-width="3"/>
+            <!-- Chân & Giày -->
+            <rect x="68" y="176" width="16" height="22" rx="6" fill="#ffd8a8"/>
+            <rect x="94" y="176" width="16" height="22" rx="6" fill="#ffd8a8"/>
+            <rect x="62" y="194" width="26" height="14" rx="7" fill="#ffffff" stroke="#1c7ed6" stroke-width="3"/>
+            <rect x="90" y="194" width="26" height="14" rx="7" fill="#ffffff" stroke="#1c7ed6" stroke-width="3"/>
+            <!-- Đầu & Tóc -->
+            <circle cx="90" cy="68" r="38" fill="#ffe8cc" stroke="#e8590c" stroke-width="2.5"/>
+            <path d="M52,65 C50,30 130,30 128,65 C120,46 105,44 90,52 C75,44 60,46 52,65 Z" fill="#5c3a21"/>
+            <!-- Mắt & Miệng cười -->
+            <circle cx="77" cy="68" r="5" fill="#2b2d42"/><circle cx="79" cy="66" r="1.8" fill="#fff"/>
+            <circle cx="103" cy="68" r="5" fill="#2b2d42"/><circle cx="105" cy="66" r="1.8" fill="#fff"/>
+            <circle cx="67" cy="77" r="5" fill="#ff8787" opacity="0.55"/>
+            <circle cx="113" cy="77" r="5" fill="#ff8787" opacity="0.55"/>
+            <path d="M81,82 Q90,93 99,82 Z" fill="#fa5252"/>
+            <!-- Tay cầm kính lúp -->
+            <path d="M114,116 L138,96" stroke="#ffe8cc" stroke-width="12" stroke-linecap="round"/>
+            <line x1="138" y1="98" x2="146" y2="82" stroke="#862e08" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="152" cy="64" r="20" fill="#d0ebff" stroke="#1971c2" stroke-width="5"/>
+            <path d="M144,56 A10,10 0 0 1 156,52" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Bảng Gỗ Tiêu Đề Trung Tâm -->
+        <div class="wood-board rounded-3xl px-5 py-6 sm:px-9 sm:py-7 relative max-w-xl w-full">
+          <!-- Vương miện vàng trên đỉnh bảng -->
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2">
+            <svg class="w-16 h-12 drop-shadow" viewBox="0 0 80 60">
+              <polygon points="10,48 16,16 32,32 40,10 48,32 64,16 70,48" fill="#ffd43b" stroke="#e67700" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="16" cy="14" r="4" fill="#ff6b6b"/>
+              <circle cx="40" cy="8" r="5" fill="#339af0"/>
+              <circle cx="64" cy="14" r="4" fill="#51cf66"/>
+            </svg>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight cartoon-title-blue">
+            Thử tài
+          </h1>
+          <div class="mt-1 text-4xl sm:text-5xl md:text-6xl font-black tracking-wide flex justify-center gap-1.5 flex-wrap">
+            <span class="text-[#fa5252] cartoon-stroke-white">T</span>
+            <span class="text-[#fd7e14] cartoon-stroke-white">ì</span>
+            <span class="text-[#fab005] cartoon-stroke-white">m</span>
+            <span class="w-2 sm:w-3"></span>
+            <span class="text-[#40c057] cartoon-stroke-white">c</span>
+            <span class="text-[#228be6] cartoon-stroke-white">h</span>
+            <span class="text-[#7950f2] cartoon-stroke-white">ữ</span>
+          </div>
+
+          <p class="mt-3 text-sm sm:text-base font-extrabold text-[#7c2d12] bg-[#fff9db] border-2 border-[#f59f00] rounded-full px-4 py-1.5 inline-block shadow-sm">
+            ⭐ 2 Màn chơi • Mỗi màn 29 chữ cái Tiếng Việt ⭐
+          </p>
+
+          <!-- Chọn nhanh Màn 1 hoặc Màn 2 -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button onclick="startGame(1)" class="btn-3d-orange text-white font-black text-lg sm:text-xl px-5 py-3.5 rounded-2xl flex flex-col items-center justify-center cursor-pointer">
+              <span class="flex items-center gap-2 drop-shadow">
+                <span>🖼️ MÀN 1</span>
+              </span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#fff9db] mt-0.5">Tìm 29 chữ qua tranh</span>
+            </button>
+
+            <button onclick="startGame(2)" class="btn-3d-green text-white font-black text-lg sm:text-xl px-5 py-3.5 rounded-2xl flex flex-col items-center justify-center cursor-pointer">
+              <span class="flex items-center gap-2 drop-shadow">
+                <span>🔊 MÀN 2</span>
+              </span>
+              <span class="text-xs sm:text-sm font-extrabold text-[#ebfbee] mt-0.5">Tìm 29 chữ qua câu</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bé gái ôm sách bên phải -->
+        <div class="hidden md:flex flex-col items-center animate-float shrink-0" style="animation-delay: 0.8s;">
+          <svg class="w-40 h-48 drop-shadow-lg" viewBox="0 0 180 220">
+            <!-- Tóc buộc hai bên & Nơ đỏ -->
+            <circle cx="52" cy="58" r="18" fill="#5c3a21"/>
+            <circle cx="128" cy="58" r="18" fill="#5c3a21"/>
+            <polygon points="82,26 98,26 90,36" fill="#fa5252"/>
+            <circle cx="78" cy="28" r="8" fill="#ff6b6b"/>
+            <circle cx="102" cy="28" r="8" fill="#ff6b6b"/>
+            <!-- Thân áo & Váy xanh -->
+            <rect x="64" y="106" width="52" height="40" rx="12" fill="#ffffff" stroke="#ced4da" stroke-width="3"/>
+            <polygon points="60,142 120,142 128,176 52,176" fill="#228be6" stroke="#1864ab" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Chân & Giày -->
+            <rect x="70" y="176" width="14" height="22" rx="6" fill="#ffe8cc"/>
+            <rect x="96" y="176" width="14" height="22" rx="6" fill="#ffe8cc"/>
+            <rect x="64" y="194" width="24" height="14" rx="7" fill="#fa5252" stroke="#c92a2a" stroke-width="2.5"/>
+            <rect x="92" y="194" width="24" height="14" rx="7" fill="#fa5252" stroke="#c92a2a" stroke-width="2.5"/>
+            <!-- Đầu -->
+            <circle cx="90" cy="68" r="37" fill="#ffe8cc" stroke="#e8590c" stroke-width="2.5"/>
+            <path d="M53,64 C54,30 126,30 127,64 C115,48 98,46 90,54 C80,46 64,48 53,64 Z" fill="#5c3a21"/>
+            <!-- Mắt & Miệng -->
+            <circle cx="77" cy="68" r="5" fill="#2b2d42"/><circle cx="79" cy="66" r="1.8" fill="#fff"/>
+            <path d="M98,68 Q103,63 108,68" fill="none" stroke="#2b2d42" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="67" cy="77" r="5" fill="#ff8787" opacity="0.55"/>
+            <circle cx="113" cy="77" r="5" fill="#ff8787" opacity="0.55"/>
+            <path d="M81,82 Q90,93 99,82 Z" fill="#fa5252"/>
+            <!-- Sách trên tay -->
+            <rect x="64" y="116" width="34" height="26" rx="4" fill="#8ce99a" stroke="#2b8a3e" stroke-width="3"/>
+            <line x1="72" y1="116" x2="72" y2="142" stroke="#2b8a3e" stroke-width="2.5"/>
+            <!-- Tay giơ chào -->
+            <path d="M116,114 L138,88" stroke="#ffe8cc" stroke-width="12" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Nút Hướng dẫn chơi -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="openGuideModal()" class="btn-3d-blue text-white font-extrabold px-5 py-2.5 rounded-full flex items-center gap-2 text-base sm:text-lg cursor-pointer">
+          <span class="w-7 h-7 rounded-full bg-white text-[#1c7ed6] font-black flex items-center justify-center">?</span>
+          <span>Hướng dẫn chơi</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MÀN HÌNH CHƠI CHÍNH (GAME SCREEN) ==================== -->
+    <section id="screen-game" class="hidden w-full max-w-5xl flex flex-col items-center">
+
+      <!-- Dải ruy-băng hướng dẫn ngắn + Bảng vuông mini 29 ô ở góc phải bên trên -->
+      <div class="w-full flex flex-col lg:flex-row items-center lg:items-start justify-between gap-2.5 mb-2.5">
+        <div class="hidden lg:block w-64 shrink-0"></div>
+
+        <!-- Dải ruy-băng nhiệm vụ trung tâm -->
+        <div id="question-banner" class="bg-gradient-to-r from-[#ffdeeb] via-[#fff0f6] to-[#ffdeeb] border-3 border-[#f06595] text-[#a61e4d] font-extrabold px-5 py-2 rounded-full text-sm sm:text-base md:text-lg shadow-md text-center self-center">
+          Hãy quan sát và tìm chữ cái còn thiếu nhé!
+        </div>
+
+        <!-- BẢNG VUÔNG NHỎ 29 Ô Ở GÓC PHẢI BÊN TRÊN XUYÊN SUỐT MỖI MÀN -->
+        <div id="mini-grid-container" class="bg-white/95 border-3 border-[#c97a34] rounded-2xl p-2 shadow-md shrink-0">
+          <div class="flex items-center justify-between gap-2 mb-1 px-0.5">
+            <span id="mini-grid-title" class="text-[11px] font-black text-[#7c2d12]">Bảng 29 lượt</span>
+            <div class="flex items-center gap-1.5 text-[10px] font-bold text-[#495057]">
+              <span class="inline-flex items-center gap-0.5"><i class="w-2 h-2 rounded-xs bg-[#2f9e44] inline-block"></i>Đúng</span>
+              <span class="inline-flex items-center gap-0.5"><i class="w-2 h-2 rounded-xs bg-[#e03131] inline-block"></i>Sai</span>
+              <span class="inline-flex items-center gap-0.5"><i class="w-2 h-2 rounded-xs bg-[#ced4da] inline-block"></i>Chưa</span>
+            </div>
+          </div>
+          <div id="mini-grid-cells" class="grid grid-cols-10 gap-1">
+            <!-- 29 ô vuông đánh số 1 -> 29 được render bằng JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Khung Bảng Kem Lớn Trung Tâm -->
+      <div id="game-board-panel" class="cream-panel rounded-3xl w-full p-4 sm:p-6 md:p-7 relative">
+
+        <!-- ---- GIAO DIỆN DẠNG 1: TÌM CHỮ QUA TRANH ---- -->
+        <div id="mode-1-area" class="hidden flex flex-col items-center">
+          <div class="w-full flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 my-1">
+            <!-- Khung Tranh Minh Họa SVG -->
+            <div class="w-44 h-44 sm:w-56 sm:h-56 bg-white rounded-3xl border-4 border-[#ffd43b] shadow-inner flex items-center justify-center p-3 shrink-0" id="mode1-illustration">
+              <!-- SVG minh họa sự vật được render bằng JS -->
+            </div>
+
+            <!-- Từ chứa chỗ chấm khuyết chữ cái đầu (kèm dấu thanh đầy đủ) -->
+            <div class="flex-1 flex flex-col items-center justify-center">
+              <div id="mode1-word-display" class="text-5xl sm:text-6xl md:text-7xl font-black tracking-wider text-[#212529] flex items-end justify-center flex-wrap gap-1.5 min-h-[96px]">
+                <!-- Chữ hiển thị ở đây -->
+              </div>
+              <p class="mt-2 text-xs sm:text-sm font-bold text-[#868e96]">Chạm vào bông hoa chứa chữ cái còn thiếu</p>
+            </div>
+
+            <!-- Nút loa Nghe lại bên phải (ẩn ở Màn 1 vì Màn 1 qua tranh không cần lời thoại) -->
+            <button id="btn-mode1-replay" onclick="replayPromptAudio()" class="hidden flex-col items-center justify-center bg-white hover:bg-[#f0f9ff] border-4 border-[#74c0fc] rounded-2xl p-3 shadow-md active:scale-95 transition cursor-pointer shrink-0">
+              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#228be6] text-white flex items-center justify-center shadow">
+                <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                </svg>
+              </div>
+              <span class="mt-1 text-xs sm:text-sm font-extrabold text-[#1864ab]">Nghe lại</span>
+            </button>
+          </div>
+
+          <!-- 4 Bông hoa lựa chọn chữ cái -->
+          <div id="mode1-flowers" class="mt-4 sm:mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 w-full max-w-2xl place-items-center">
+            <!-- 4 nút bông hoa render bằng JS -->
+          </div>
+        </div>
+
+        <!-- ---- GIAO DIỆN DẠNG 2: TÌM CHỮ QUA TIẾNG HOẶC TỪ ---- -->
+        <div id="mode-2-area" class="hidden flex flex-col items-center">
+          <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 my-2">
+            <!-- Nút Loa lớn phát yêu cầu âm thanh (KHÔNG hiển thị chữ cái mẫu trên màn hình) -->
+            <button onclick="replayPromptAudio()" class="flex flex-col items-center justify-center bg-white hover:bg-[#f0f9ff] border-4 border-[#74c0fc] rounded-3xl px-5 py-3.5 shadow-md active:scale-95 transition cursor-pointer shrink-0">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-b from-[#4dabf7] to-[#1c7ed6] text-white flex items-center justify-center shadow-lg">
+                <svg class="w-9 h-9 sm:w-11 sm:h-11" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+              </div>
+              <span class="mt-2 bg-[#ffd43b] text-[#7c2d12] font-black text-xs sm:text-sm px-3.5 py-1 rounded-full border-2 border-[#f59f00]">
+                🔊 Nghe lại
+              </span>
+            </button>
+
+            <!-- Khung hồng hiển thị câu văn -->
+            <div class="flex-1 w-full bg-gradient-to-b from-[#fff0f6] to-[#ffdeeb] border-4 border-[#faa2c1] rounded-3xl px-5 py-5 sm:px-7 sm:py-6 flex items-center justify-center text-center shadow-inner min-h-[120px]">
+              <p id="mode2-sentence-text" class="text-2xl sm:text-3xl md:text-4xl font-black text-[#212529] leading-snug">
+                <!-- Câu văn hiển thị tại đây -->
+              </p>
+            </div>
+          </div>
+
+          <p class="mt-2 mb-3 text-sm sm:text-base font-extrabold text-[#495057] text-center">
+            Hãy nhấp chọn <span class="text-[#d9480f]">tất cả những tiếng</span> có chứa chữ cái vừa nghe được:
+          </p>
+
+          <!-- Các đám mây chứa từng tiếng trong câu -->
+          <div id="mode2-word-clouds" class="w-full flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 my-1">
+            <!-- Các nút đám mây tiếng render bằng JS -->
+          </div>
+        </div>
+
+        <!-- Khung Gợi ý thông minh (ẩn mặc định, hiện khi bấm nút 💡 Gợi ý) -->
+        <div id="hint-box" class="hidden mt-3 px-4 py-2.5 rounded-2xl bg-[#fff9db] border-3 border-[#fcc419] text-[#7c2d12] font-extrabold text-sm sm:text-base text-center shadow-sm animate-pop"></div>
+
+        <!-- Thanh thông báo phản hồi ngay trên bảng -->
+        <div id="feedback-toast" class="hidden mt-4 px-5 py-2.5 rounded-2xl font-black text-base sm:text-xl text-center shadow-md animate-pop"></div>
+
+        <p id="voice-help" class="hidden w-full mt-2 px-4 py-2 rounded-xl bg-[#fff3bf] border-2 border-[#f59f00] text-[#7c2d12] text-sm font-bold text-center"></p>
+
+        <!-- Khu vực nút Xác nhận (✓), Thử lại câu vừa làm (🔄) & Chuyển câu tiếp -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-submit-answer" onclick="submitAnswer()" disabled class="btn-3d-green disabled:opacity-45 disabled:cursor-not-allowed text-white font-black text-lg sm:text-xl px-7 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span class="w-7 h-7 rounded-full bg-white text-[#2b8a3e] font-black flex items-center justify-center text-lg">✓</span>
+            <span>Xác nhận</span>
+          </button>
+
+          <button id="btn-retry-question" onclick="retryCurrentQuestion()" class="hidden btn-3d-purple text-white font-black text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span class="text-lg">🔄</span>
+            <span>Thử lại</span>
+          </button>
+
+          <button id="btn-next-question" onclick="advanceToNext()" class="hidden btn-3d-orange text-white font-black text-lg sm:text-xl px-7 py-3 rounded-2xl items-center gap-2 cursor-pointer">
+            <span id="btn-next-label">Câu tiếp theo</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MÀN HÌNH KẾT THÚC (END SCREEN) ==================== -->
+    <section id="screen-end" class="hidden w-full max-w-3xl flex flex-col items-center justify-center text-center animate-pop">
+      <div class="relative flex flex-col md:flex-row items-center justify-center gap-4 w-full">
+        <!-- Bé trai chúc mừng -->
+        <div class="hidden md:block animate-float">
+          <svg class="w-36 h-44 drop-shadow-lg" viewBox="0 0 180 220">
+            <rect x="62" y="105" width="54" height="46" rx="12" fill="#ffffff" stroke="#ced4da" stroke-width="3"/>
+            <polygon points="89,112 83,134 89,140 95,134" fill="#fa5252"/>
+            <rect x="64" y="146" width="50" height="32" rx="8" fill="#1c7ed6" stroke="#1864ab" stroke-width="3"/>
+            <rect x="68" y="176" width="16" height="22" rx="6" fill="#ffd8a8"/>
+            <rect x="94" y="176" width="16" height="22" rx="6" fill="#ffd8a8"/>
+            <rect x="62" y="194" width="26" height="14" rx="7" fill="#ffffff" stroke="#1c7ed6" stroke-width="3"/>
+            <rect x="90" y="194" width="26" height="14" rx="7" fill="#ffffff" stroke="#1c7ed6" stroke-width="3"/>
+            <circle cx="90" cy="68" r="38" fill="#ffe8cc" stroke="#e8590c" stroke-width="2.5"/>
+            <path d="M52,65 C50,30 130,30 128,65 C120,46 105,44 90,52 C75,44 60,46 52,65 Z" fill="#5c3a21"/>
+            <circle cx="77" cy="68" r="5" fill="#2b2d42"/>
+            <circle cx="103" cy="68" r="5" fill="#2b2d42"/>
+            <path d="M80,82 Q90,95 100,82 Z" fill="#fa5252"/>
+            <path d="M114,112 L144,76" stroke="#ffe8cc" stroke-width="12" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Bảng Tổng Kết Điểm -->
+        <div class="wood-board rounded-3xl px-6 py-7 sm:px-9 sm:py-8 flex-1 max-w-lg w-full relative">
+          <!-- Cúp vàng trên đỉnh -->
+          <div class="absolute -top-9 left-1/2 -translate-x-1/2">
+            <svg class="w-16 h-16 drop-shadow" viewBox="0 0 80 80">
+              <path d="M22,16 H58 V36 C58,48 48,54 40,54 C32,54 22,48 22,36 Z" fill="#ffd43b" stroke="#e67700" stroke-width="3"/>
+              <path d="M22,22 H12 C12,34 18,38 22,38" fill="none" stroke="#f59f00" stroke-width="4"/>
+              <path d="M58,22 H68 C68,34 62,38 58,38" fill="none" stroke="#f59f00" stroke-width="4"/>
+              <rect x="35" y="54" width="10" height="12" fill="#f59f00"/>
+              <rect x="26" y="65" width="28" height="8" rx="3" fill="#d9480f"/>
+              <polygon points="40,24 43,31 50,31 44,35 46,42 40,38 34,42 36,35 30,31 37,31" fill="#fff9db"/>
+            </svg>
+          </div>
+
+          <h2 id="end-title" class="text-3xl sm:text-4xl font-black text-[#fa5252] cartoon-stroke-white mt-2">
+            Chúc mừng con!
+          </h2>
+          <p id="end-subtitle" class="text-sm sm:text-base font-extrabold text-[#1864ab] mt-1">
+            Con đã hoàn thành 29 chữ cái!
+          </p>
+
+          <!-- Khung kem hiển thị điểm & phần thưởng -->
+          <div class="cream-panel rounded-2xl p-4 sm:p-5 my-4 flex flex-col items-center">
+            <div class="flex items-center gap-2 text-3xl sm:text-4xl font-black text-[#e67700]">
+              <span>⭐</span>
+              <span><span id="end-score-val">29</span> / 29</span>
+            </div>
+            <p class="text-base sm:text-lg font-extrabold text-[#495057] mt-1">
+              Số điểm đạt được: <span id="end-score-text" class="text-[#2b8a3e]">29</span>
+            </p>
+
+            <!-- Dòng thông báo điều kiện điểm -->
+            <div id="end-result-message" class="mt-3 text-lg sm:text-xl font-black px-3 py-2 rounded-xl">
+              Bạn tìm chữ rất giỏi!
+            </div>
+
+            <!-- Huy hiệu phần thưởng ảo khi đạt >= 29 điểm -->
+            <div id="virtual-reward-badge" class="hidden mt-3 bg-gradient-to-r from-[#fff3bf] via-[#ffe066] to-[#fff3bf] border-3 border-[#f59f00] rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow">
+              <span class="text-3xl">🏅</span>
+              <div class="text-left">
+                <div class="text-xs font-extrabold uppercase text-[#d9480f]">Phần thưởng ảo</div>
+                <div class="text-sm sm:text-base font-black text-[#7c2d12]">Huy Hiệu Siêu Sao Chữ Cái Việt Nam</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Các nút hành động cuối vòng -->
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-2">
+            <button onclick="restartCurrentStage()" class="btn-3d-purple text-white font-black px-5 py-3 rounded-2xl flex items-center gap-2 text-base sm:text-lg cursor-pointer">
+              <span>🔄</span>
+              <span>Chơi lại màn này</span>
+            </button>
+            <button id="btn-switch-other-stage" onclick="playOtherStage()" class="btn-3d-orange text-white font-black px-5 py-3 rounded-2xl flex items-center gap-2 text-base sm:text-lg cursor-pointer">
+              <span>🚀</span>
+              <span id="btn-other-stage-label">Sang Màn 2</span>
+            </button>
+            <button onclick="returnToStart()" class="btn-3d-green text-white font-black px-5 py-3 rounded-2xl flex items-center gap-2 text-base sm:text-lg cursor-pointer">
+              <span>🏠</span>
+              <span>Trang chủ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bé gái chúc mừng -->
+        <div class="hidden md:block animate-float" style="animation-delay: 0.6s;">
+          <svg class="w-36 h-44 drop-shadow-lg" viewBox="0 0 180 220">
+            <circle cx="52" cy="58" r="18" fill="#5c3a21"/>
+            <circle cx="128" cy="58" r="18" fill="#5c3a21"/>
+            <circle cx="78" cy="28" r="8" fill="#ff6b6b"/>
+            <circle cx="102" cy="28" r="8" fill="#ff6b6b"/>
+            <rect x="64" y="106" width="52" height="40" rx="12" fill="#ffffff" stroke="#ced4da" stroke-width="3"/>
+            <polygon points="60,142 120,142 128,176 52,176" fill="#228be6" stroke="#1864ab" stroke-width="3"/>
+            <rect x="70" y="176" width="14" height="22" rx="6" fill="#ffe8cc"/>
+            <rect x="96" y="176" width="14" height="22" rx="6" fill="#ffe8cc"/>
+            <rect x="64" y="194" width="24" height="14" rx="7" fill="#fa5252"/>
+            <rect x="92" y="194" width="24" height="14" rx="7" fill="#fa5252"/>
+            <circle cx="90" cy="68" r="37" fill="#ffe8cc" stroke="#e8590c" stroke-width="2.5"/>
+            <path d="M53,64 C54,30 126,30 127,64 C115,48 98,46 90,54 C80,46 64,48 53,64 Z" fill="#5c3a21"/>
+            <circle cx="77" cy="68" r="5" fill="#2b2d42"/>
+            <circle cx="103" cy="68" r="5" fill="#2b2d42"/>
+            <path d="M80,82 Q90,95 100,82 Z" fill="#fa5252"/>
+            <path d="M64,112 L36,76" stroke="#ffe8cc" stroke-width="12" stroke-linecap="round"/>
+            <path d="M116,112 L144,76" stroke="#ffe8cc" stroke-width="12" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL HƯỚNG DẪN CHƠI ==================== -->
+  <div id="modal-guide" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="cream-panel rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 relative animate-pop">
+      <button onclick="closeGuideModal()" class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-[#fa5252] text-white font-black text-xl flex items-center justify-center shadow hover:bg-[#e03131] cursor-pointer">
+        ✕
+      </button>
+
+      <h3 class="text-2xl sm:text-3xl font-black text-center text-[#d9480f]">
+        🌼 HƯỚNG DẪN CHƠI 🌼
+      </h3>
+
+      <div class="mt-4 space-y-3.5 text-sm sm:text-base text-[#343a40] font-bold leading-relaxed">
+        <div class="bg-white/90 rounded-2xl p-3.5 border-2 border-[#ffd43b]">
+          <div class="font-black text-[#1864ab] text-base sm:text-lg">1. Cấu trúc 2 Màn chơi (mỗi màn 29 lượt)</div>
+          <p class="mt-1">Trò chơi gồm <b>2 màn chơi riêng biệt</b>, mỗi màn có đầy đủ <b>29 lượt tương ứng 29 chữ cái Tiếng Việt</b>. Bạn có thể bấm vào <b>Bảng vuông 29 ô</b> ở góc trên bên phải để chọn làm bất kỳ lượt nào.</p>
+        </div>
+
+        <div class="bg-white/90 rounded-2xl p-3.5 border-2 border-[#74c0fc]">
+          <div class="font-black text-[#1864ab] text-base sm:text-lg">2. Nội dung từng màn</div>
+          <ul class="mt-1.5 space-y-2">
+            <li class="flex items-start gap-2">
+              <span class="text-xl">🌸</span>
+              <div><b>Màn 1 – Tìm chữ qua tranh:</b> Quan sát bức tranh sự vật, chọn bông hoa có chữ cái còn thiếu để điền vào chỗ trống.</div>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-xl">🎧</span>
+              <div><b>Màn 2 – Tìm chữ qua câu, tiếng hoặc từ:</b> Lắng nghe giọng nữ đọc yêu cầu <i>“Hãy tìm chữ...”</i> và chạm chọn <b>tất cả những tiếng</b> có chứa chữ cái đó.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white/90 rounded-2xl p-3.5 border-2 border-[#69db7c]">
+          <div class="font-black text-[#2b8a3e] text-base sm:text-lg">3. Luật chơi & Tính điểm</div>
+          <ul class="mt-1 list-disc list-inside space-y-1">
+            <li>Chọn xong nhấn nút <b>✓ Xác nhận</b> để khóa đáp án và chấm điểm.</li>
+            <li>Trả lời đúng: <b>+1 điểm</b>, ô trên bảng 29 lượt sáng màu <b>xanh lá</b> và phát <b>tiếng vỗ tay hoan hô</b>.</li>
+            <li>Trả lời sai hoặc thiếu: không trừ điểm, ô trên bảng sáng màu <b>đỏ</b>, phát giọng nữ <b>“Thử lại nhé!”</b>. Bạn có thể bấm <b>🔄 Thử lại</b> để làm lại ngay câu vừa chọn.</li>
+            <li>Đạt từ <b>29 điểm</b> mỗi màn sẽ nhận danh hiệu <i>“Bạn tìm chữ rất giỏi!”</i> cùng phần thưởng ảo.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-5 text-center">
+        <button onclick="closeGuideModal()" class="btn-3d-green text-white font-black px-8 py-2.5 rounded-full text-lg cursor-pointer">
+          Đã hiểu, vào chơi ngay! 🎉
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL XÁC NHẬN THOÁT VỀ TRANG CHỦ ==================== -->
+  <div id="modal-confirm-home" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+    <div class="cream-panel rounded-3xl max-w-md w-full p-6 text-center animate-pop">
+      <div class="text-4xl mb-2">🏠</div>
+      <h4 class="text-xl sm:text-2xl font-black text-[#7c2d12]">Quay về trang chủ?</h4>
+      <p class="mt-2 text-sm sm:text-base font-bold text-[#495057]">
+        Tiến trình lượt chơi hiện tại sẽ được đặt lại. Bạn có muốn quay về màn hình chính không?
+      </p>
+      <div class="mt-5 flex items-center justify-center gap-3">
+        <button onclick="closeConfirmHome()" class="btn-3d-blue text-white font-black px-5 py-2.5 rounded-2xl cursor-pointer">
+          Tiếp tục chơi
+        </button>
+        <button onclick="returnToStart()" class="btn-3d-orange text-white font-black px-5 py-2.5 rounded-2xl cursor-pointer">
+          Về trang chủ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script>
+    /* =========================================================================
+       1. DỮ LIỆU ĐẦY ĐỦ 29 CHỮ CÁI TIẾNG VIỆT & TRANH MINH HỌA SVG
+       ========================================================================= */
+    const SVG_ART = {
+      a: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M55,60 Q80,32 105,60" fill="none" stroke="#d9480f" stroke-width="5" stroke-linecap="round"/>
+            <path d="M35,55 H125 L112,135 Q80,145 48,135 Z" fill="#ff922b" stroke="#d9480f" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="44" y="75" width="72" height="22" rx="6" fill="#ffd43b"/>
+            <circle cx="65" cy="62" r="4" fill="#7c2d12"/><circle cx="95" cy="62" r="4" fill="#7c2d12"/>
+          </svg>`,
+      'ă': `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <ellipse cx="80" cy="46" rx="22" ry="12" fill="#e67700" stroke="#9c5a25" stroke-width="3"/>
+            <path d="M48,50 H112 L106,134 Q80,142 54,134 Z" fill="#fcc419" stroke="#e67700" stroke-width="4"/>
+            <rect x="52" y="74" width="56" height="36" rx="8" fill="#fff9db"/>
+            <path d="M65 91Q80 77 95 91Q80 105 65 91ZM65 91L56 83V99Z" fill="#e67700" stroke="#9c5a25" stroke-width="2"/><circle cx="84" cy="89" r="1.8" fill="#212529"/>
+          </svg>`,
+      'â': `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <!-- Cây xanh đúng với cụm từ "cây" -->
+            <rect x="70" y="98" width="20" height="44" rx="4" fill="#9c6644" stroke="#6f451f" stroke-width="3"/>
+            <circle cx="80" cy="62" r="34" fill="#51cf66" stroke="#2b8a3e" stroke-width="4"/>
+            <circle cx="55" cy="80" r="23" fill="#69db7c" stroke="#2b8a3e" stroke-width="3"/>
+            <circle cx="105" cy="80" r="23" fill="#40c057" stroke="#2b8a3e" stroke-width="3"/>
+            <path d="M80 105V74" stroke="#d3f9d8" stroke-width="4" stroke-linecap="round"/>
+          </svg>`,
+      b: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <!-- Bà hiền hậu đúng với cụm từ "bà" -->
+            <path d="M42 62C38 30 122 30 118 62L110 92H50Z" fill="#dee2e6" stroke="#868e96" stroke-width="4"/>
+            <circle cx="80" cy="70" r="34" fill="#ffe0bd" stroke="#9c6644" stroke-width="3.5"/>
+            <path d="M48 66Q80 44 112 66Q104 52 80 52Q56 52 48 66Z" fill="#adb5bd"/>
+            <circle cx="68" cy="70" r="3.5" fill="#212529"/><circle cx="92" cy="70" r="3.5" fill="#212529"/>
+            <path d="M70 84Q80 93 90 84" fill="none" stroke="#c92a2a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M42 146Q45 108 80 108Q115 108 118 146Z" fill="#74c0fc" stroke="#1c7ed6" stroke-width="3.5"/>
+          </svg>`,
+      c: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <polygon points="118,80 146,56 146,104" fill="#ff922b" stroke="#d9480f" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="74" cy="80" rx="52" ry="34" fill="#ffd43b" stroke="#e67700" stroke-width="4"/>
+            <path d="M62,50 Q78,28 92,50" fill="#ff922b" stroke="#d9480f" stroke-width="3"/>
+            <circle cx="44" cy="72" r="6" fill="#fff"/><circle cx="43" cy="72" r="3" fill="#212529"/>
+            <path d="M26,86 Q36,92 44,86" fill="none" stroke="#d9480f" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+      d: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <ellipse cx="80" cy="74" rx="50" ry="30" fill="none" stroke="#d9a05b" stroke-width="12"/>
+            <ellipse cx="80" cy="84" rx="50" ry="30" fill="none" stroke="#c68642" stroke-width="12"/>
+            <ellipse cx="80" cy="94" rx="50" ry="30" fill="none" stroke="#d9a05b" stroke-width="12"/>
+            <path d="M112,114 Q132,126 144,122" fill="none" stroke="#c68642" stroke-width="10" stroke-linecap="round"/>
+          </svg>`,
+      'đ': `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <ellipse cx="56" cy="88" rx="34" ry="46" transform="rotate(-22 56 88)" fill="#ff922b" stroke="#2b8a3e" stroke-width="5"/>
+            <ellipse cx="56" cy="88" rx="18" ry="30" transform="rotate(-22 56 88)" fill="#ffd43b"/>
+            <ellipse cx="104" cy="84" rx="34" ry="46" transform="rotate(18 104 84)" fill="#ff922b" stroke="#2b8a3e" stroke-width="5"/>
+            <ellipse cx="104" cy="84" rx="18" ry="30" transform="rotate(18 104 84)" fill="#ffd43b"/>
+            <circle cx="104" cy="86" r="5" fill="#212529"/><circle cx="100" cy="98" r="5" fill="#212529"/><circle cx="108" cy="74" r="5" fill="#212529"/>
+          </svg>`,
+      e: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="54" r="28" fill="#ffe8cc" stroke="#e8590c" stroke-width="3"/>
+            <path d="M74,26 Q80,18 86,26" fill="none" stroke="#5c3a21" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="70" cy="52" r="3.5" fill="#212529"/><circle cx="90" cy="52" r="3.5" fill="#212529"/>
+            <circle cx="62" cy="60" r="4" fill="#ff8787" opacity="0.6"/><circle cx="98" cy="60" r="4" fill="#ff8787" opacity="0.6"/>
+            <circle cx="80" cy="65" r="5" fill="#fa5252"/>
+            <rect x="52" y="82" width="56" height="46" rx="20" fill="#ff8787" stroke="#f03e3e" stroke-width="3"/>
+            <path d="M64,84 H96 L92,106 H68 Z" fill="#fff3bf"/>
+            <ellipse cx="54" cy="130" rx="14" ry="9" fill="#8ce99a" stroke="#2b8a3e" stroke-width="2.5"/>
+            <ellipse cx="106" cy="130" rx="14" ry="9" fill="#8ce99a" stroke="#2b8a3e" stroke-width="2.5"/>
+          </svg>`,
+      'ê': `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <rect x="48" y="24" width="64" height="58" rx="8" fill="#e67700" stroke="#9c5a25" stroke-width="4"/>
+            <line x1="64" y1="34" x2="64" y2="74" stroke="#9c5a25" stroke-width="4"/>
+            <line x1="80" y1="34" x2="80" y2="74" stroke="#9c5a25" stroke-width="4"/>
+            <line x1="96" y1="34" x2="96" y2="74" stroke="#9c5a25" stroke-width="4"/>
+            <polygon points="44,82 116,82 124,98 36,98" fill="#ffa94d" stroke="#9c5a25" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="44" y="98" width="12" height="44" rx="3" fill="#d9480f"/>
+            <rect x="104" y="98" width="12" height="44" rx="3" fill="#d9480f"/>
+          </svg>`,
+      g: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M62,34 Q70,16 78,32 Q86,16 94,34" fill="#fa5252" stroke="#c92a2a" stroke-width="2.5"/>
+            <ellipse cx="84" cy="92" rx="42" ry="34" fill="#fff9db" stroke="#e67700" stroke-width="4"/>
+            <circle cx="72" cy="52" r="22" fill="#fff9db" stroke="#e67700" stroke-width="4"/>
+            <polygon points="44,52 56,46 56,58" fill="#fcc419" stroke="#e67700" stroke-width="2.5"/>
+            <circle cx="66" cy="48" r="3.5" fill="#212529"/>
+            <path d="M74,124 V142 M94,124 V142" stroke="#f59f00" stroke-width="5" stroke-linecap="round"/>
+          </svg>`,
+      h: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <ellipse cx="44" cy="42" rx="16" ry="18" fill="#ff922b" stroke="#212529" stroke-width="3.5"/>
+            <ellipse cx="116" cy="42" rx="16" ry="18" fill="#ff922b" stroke="#212529" stroke-width="3.5"/>
+            <circle cx="80" cy="78" r="46" fill="#ff922b" stroke="#212529" stroke-width="4"/>
+            <ellipse cx="80" cy="94" rx="26" ry="20" fill="#fff9db"/>
+            <path d="M72,38 H88 M75,48 H85" stroke="#212529" stroke-width="4" stroke-linecap="round"/>
+            <path d="M38,72 H50 M110,72 H122" stroke="#212529" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="64" cy="70" r="5" fill="#212529"/><circle cx="96" cy="70" r="5" fill="#212529"/>
+            <polygon points="73,84 87,84 80,92" fill="#ff6b6b"/>
+            <path d="M68,98 Q80,110 92,98" fill="none" stroke="#212529" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>`,
+      i: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="56" cy="64" r="28" fill="#d0ebff" stroke="#1c7ed6" stroke-width="3.5"/>
+            <path d="M38,54 Q58,44 74,68" fill="none" stroke="#fa5252" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="106" cy="68" r="26" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="3.5"/>
+            <path d="M90,62 Q108,52 122,74" fill="none" stroke="#fcc419" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="80" cy="112" r="28" fill="#fff3bf" stroke="#e67700" stroke-width="3.5"/>
+            <path d="M62,108 Q82,96 98,118" fill="none" stroke="#339af0" stroke-width="7" stroke-linecap="round"/>
+          </svg>`,
+      k: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <polygon points="54,84 106,84 80,148" fill="#e67700" stroke="#9c5a25" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="64" cy="72" r="22" fill="#faa2c1" stroke="#c2255c" stroke-width="3.5"/>
+            <circle cx="96" cy="72" r="22" fill="#fff3bf" stroke="#f08c00" stroke-width="3.5"/>
+            <circle cx="80" cy="48" r="22" fill="#8ce99a" stroke="#2b8a3e" stroke-width="3.5"/>
+            <circle cx="80" cy="22" r="8" fill="#fa5252" stroke="#c92a2a" stroke-width="2.5"/>
+          </svg>`,
+      l: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M35,120 C30,55 95,25 132,32 C135,75 105,130 35,120 Z" fill="#51cf66" stroke="#2b8a3e" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M24,132 Q76,82 126,38" fill="none" stroke="#2b8a3e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M62,96 L56,68 M84,76 L78,50 M90,72 L112,78" fill="none" stroke="#2b8a3e" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+      m: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <polygon points="42,56 54,26 70,48" fill="#ffa94d" stroke="#212529" stroke-width="3.5" stroke-linejoin="round"/>
+            <polygon points="118,56 106,26 90,48" fill="#ffa94d" stroke="#212529" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="80" cy="86" rx="46" ry="40" fill="#ffc078" stroke="#212529" stroke-width="4"/>
+            <circle cx="64" cy="80" r="6" fill="#212529"/><circle cx="66" cy="78" r="2" fill="#fff"/>
+            <circle cx="96" cy="80" r="6" fill="#212529"/><circle cx="98" cy="78" r="2" fill="#fff"/>
+            <polygon points="75,92 85,92 80,98" fill="#ff6b6b"/>
+            <path d="M70,102 Q75,108 80,102 Q85,108 90,102" fill="none" stroke="#212529" stroke-width="3" stroke-linecap="round"/>
+            <line x1="24" y1="86" x2="46" y2="90" stroke="#212529" stroke-width="2.5"/>
+            <line x1="24" y1="98" x2="46" y2="96" stroke="#212529" stroke-width="2.5"/>
+            <line x1="136" y1="86" x2="114" y2="90" stroke="#212529" stroke-width="2.5"/>
+            <line x1="136" y1="98" x2="114" y2="96" stroke="#212529" stroke-width="2.5"/>
+          </svg>`,
+      n: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M80,36 L80,18" stroke="#5c3a21" stroke-width="5" stroke-linecap="round"/>
+            <path d="M80,26 Q108,16 118,32 Q98,40 80,26 Z" fill="#51cf66" stroke="#2b8a3e" stroke-width="2.5"/>
+            <ellipse cx="80" cy="88" rx="44" ry="46" fill="#8ce99a" stroke="#2b8a3e" stroke-width="4"/>
+            <circle cx="64" cy="68" r="10" fill="#69db7c" stroke="#2b8a3e" stroke-width="2.5"/>
+            <circle cx="94" cy="68" r="10" fill="#69db7c" stroke="#2b8a3e" stroke-width="2.5"/>
+            <circle cx="58" cy="92" r="11" fill="#69db7c" stroke="#2b8a3e" stroke-width="2.5"/>
+            <circle cx="80" cy="92" r="11" fill="#69db7c" stroke="#2b8a3e" stroke-width="2.5"/>
+            <circle cx="102" cy="92" r="11" fill="#69db7c" stroke="#2b8a3e" stroke-width="2.5"/>
+            <circle cx="70" cy="114" r="10" fill="#69db7c" stroke="#2b8a3e" stroke-width="2.5"/>
+            <circle cx="90" cy="114" r="10" fill="#69db7c" stroke="#2b8a3e" stroke-width="2.5"/>
+          </svg>`,
+      o: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M80,32 V16" stroke="#5c3a21" stroke-width="5" stroke-linecap="round"/>
+            <path d="M80,24 Q106,14 118,28 Q98,38 80,24 Z" fill="#51cf66" stroke="#2b8a3e" stroke-width="2.5"/>
+            <g fill="#9775fa" stroke="#5f3dc4" stroke-width="3">
+              <circle cx="64" cy="54" r="16"/><circle cx="96" cy="54" r="16"/>
+              <circle cx="54" cy="80" r="16"/><circle cx="80" cy="80" r="16"/><circle cx="106" cy="80" r="16"/>
+              <circle cx="66" cy="106" r="16"/><circle cx="94" cy="106" r="16"/>
+              <circle cx="80" cy="130" r="16"/>
+            </g>
+          </svg>`,
+      'ô': `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <circle cx="80" cy="40" r="16" fill="#ffe8cc" stroke="#e8590c" stroke-width="2.5"/>
+            <circle cx="94" cy="28" r="7" fill="#5c3a21"/>
+            <polygon points="88,24 100,24 94,32" fill="#ff922b"/>
+            <circle cx="75" cy="39" r="2.2" fill="#212529"/><circle cx="85" cy="39" r="2.2" fill="#212529"/>
+            <path d="M76,46 Q80,50 84,46" fill="none" stroke="#fa5252" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="62,58 98,58 112,110 48,110" fill="#339af0" stroke="#1864ab" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="66" y="110" width="9" height="24" rx="4" fill="#ffe8cc"/>
+            <rect x="85" y="110" width="9" height="24" rx="4" fill="#ffe8cc"/>
+            <ellipse cx="68" cy="136" rx="10" ry="5" fill="#f06595"/>
+            <ellipse cx="92" cy="136" rx="10" ry="5" fill="#f06595"/>
+          </svg>`,
+      'ơ': `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M80,26 C55,26 38,68 38,104 C38,132 58,144 80,144 C102,144 122,132 122,104 C122,68 105,26 80,26 Z" fill="#2b8a3e" stroke="#1b5e20" stroke-width="4"/>
+            <path d="M80,44 C64,44 52,74 52,102 C52,122 65,132 80,132 C95,132 108,122 108,102 C108,74 96,44 80,44 Z" fill="#d8f5a2"/>
+            <circle cx="80" cy="102" r="18" fill="#862e08" stroke="#5c3a21" stroke-width="3"/>
+          </svg>`,
+      p: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <rect x="66" y="24" width="28" height="10" rx="3" fill="#adb5bd" stroke="#495057" stroke-width="3"/>
+            <rect x="46" y="34" width="68" height="104" rx="10" fill="#212529" stroke="#495057" stroke-width="3"/>
+            <rect x="46" y="34" width="68" height="34" rx="8" fill="#e67700"/>
+            <path d="M80,84 V104 M70,94 H90" stroke="#ffd43b" stroke-width="5" stroke-linecap="round"/>
+          </svg>`,
+      q: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M80,36 V18" stroke="#5c3a21" stroke-width="5" stroke-linecap="round"/>
+            <path d="M80,26 Q110,14 122,30 Q100,40 80,26 Z" fill="#51cf66" stroke="#2b8a3e" stroke-width="2.5"/>
+            <circle cx="80" cy="88" r="48" fill="#ff922b" stroke="#d9480f" stroke-width="4"/>
+            <circle cx="64" cy="74" r="3" fill="#d9480f"/><circle cx="96" cy="76" r="3" fill="#d9480f"/><circle cx="80" cy="104" r="3" fill="#d9480f"/>
+          </svg>`,
+      r: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M56,48 C56,22 104,22 104,48" fill="none" stroke="#c68642" stroke-width="7" stroke-linecap="round"/>
+            <polygon points="28,50 132,50 120,124 40,124" fill="#f3d9b1" stroke="#b07232" stroke-width="4" stroke-linejoin="round"/>
+            <line x1="32" y1="68" x2="128" y2="68" stroke="#c68642" stroke-width="3"/>
+            <line x1="35" y1="86" x2="125" y2="86" stroke="#c68642" stroke-width="3"/>
+            <line x1="38" y1="104" x2="122" y2="104" stroke="#c68642" stroke-width="3"/>
+            <line x1="60" y1="50" x2="64" y2="124" stroke="#c68642" stroke-width="3"/>
+            <line x1="80" y1="50" x2="80" y2="124" stroke="#c68642" stroke-width="3"/>
+            <line x1="100" y1="50" x2="96" y2="124" stroke="#c68642" stroke-width="3"/>
+          </svg>`,
+      s: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M52,126 C16,120 14,56 48,46 C66,40 72,62 56,76 C44,86 52,108 66,112 Z" fill="#e8590c" stroke="#212529" stroke-width="3.5"/>
+            <ellipse cx="94" cy="98" rx="24" ry="30" fill="#ff922b" stroke="#212529" stroke-width="3.5"/>
+            <circle cx="98" cy="58" r="24" fill="#ff922b" stroke="#212529" stroke-width="3.5"/>
+            <ellipse cx="88" cy="34" rx="7" ry="12" fill="#ff922b" stroke="#212529" stroke-width="3"/>
+            <ellipse cx="108" cy="34" rx="7" ry="12" fill="#ff922b" stroke="#212529" stroke-width="3"/>
+            <circle cx="106" cy="54" r="4" fill="#212529"/>
+            <circle cx="120" cy="60" r="4" fill="#c92a2a"/>
+          </svg>`,
+      t: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M80,38 V18" stroke="#5c3a21" stroke-width="5" stroke-linecap="round"/>
+            <path d="M80,26 Q108,14 120,30 Q98,40 80,26 Z" fill="#51cf66" stroke="#2b8a3e" stroke-width="2.5"/>
+            <path d="M80,44 C56,36 32,54 32,86 C32,120 58,140 80,136 C102,140 128,120 128,86 C128,54 104,36 80,44 Z" fill="#fa5252" stroke="#c92a2a" stroke-width="4"/>
+            <path d="M48,66 Q44,82 50,94" fill="none" stroke="#ffc9c9" stroke-width="5" stroke-linecap="round"/>
+          </svg>`,
+      u: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <!-- Xe lu với trống lăn lớn đúng với cụm từ "xe lu" -->
+            <rect x="72" y="34" width="60" height="48" rx="6" fill="#fcc419" stroke="#9c6644" stroke-width="4"/>
+            <rect x="84" y="44" width="34" height="24" rx="3" fill="#d0ebff" stroke="#1864ab" stroke-width="3"/>
+            <circle cx="112" cy="96" r="17" fill="#343a40" stroke="#212529" stroke-width="4"/>
+            <circle cx="112" cy="96" r="7" fill="#adb5bd"/>
+            <rect x="18" y="90" width="70" height="42" rx="20" fill="#adb5bd" stroke="#495057" stroke-width="4"/>
+            <circle cx="35" cy="111" r="8" fill="#dee2e6"/><circle cx="70" cy="111" r="8" fill="#dee2e6"/>
+            <path d="M68 82H92V94H72Z" fill="#f59f00" stroke="#9c6644" stroke-width="3"/>
+            <path d="M83 132V144M122 112V140" stroke="#495057" stroke-width="5" stroke-linecap="round"/>
+          </svg>`,
+      'ư': `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <rect x="24" y="42" width="112" height="76" rx="8" fill="#fff9db" stroke="#1c7ed6" stroke-width="4"/>
+            <polyline points="24,44 80,86 136,44" fill="none" stroke="#fa5252" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="104" y="54" width="20" height="22" rx="3" fill="#ffd43b" stroke="#e67700" stroke-width="2"/>
+          </svg>`,
+      v: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <ellipse cx="86" cy="96" rx="42" ry="28" fill="#e9ecef" stroke="#495057" stroke-width="3.5"/>
+            <path d="M52,84 C44,64 46,44 60,44 C72,44 74,64 68,78" fill="#2b8a3e" stroke="#1b5e20" stroke-width="3.5"/>
+            <circle cx="60" cy="46" r="16" fill="#2b8a3e" stroke="#1b5e20" stroke-width="3.5"/>
+            <polygon points="24,48 46,42 46,54" fill="#fcc419" stroke="#e67700" stroke-width="2.5"/>
+            <circle cx="56" cy="42" r="3" fill="#fff"/>
+            <path d="M78,122 V138 M96,122 V138" stroke="#f59f00" stroke-width="5" stroke-linecap="round"/>
+          </svg>`,
+      x: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <path d="M36,78 L52,46 H108 L124,78 Z" fill="#74c0fc" stroke="#c92a2a" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="20" y="76" width="120" height="36" rx="14" fill="#fa5252" stroke="#c92a2a" stroke-width="4"/>
+            <circle cx="48" cy="114" r="16" fill="#343a40" stroke="#212529" stroke-width="3"/>
+            <circle cx="48" cy="114" r="6" fill="#dee2e6"/>
+            <circle cx="112" cy="114" r="16" fill="#343a40" stroke="#212529" stroke-width="3"/>
+            <circle cx="112" cy="114" r="6" fill="#dee2e6"/>
+            <circle cx="134" cy="90" r="5" fill="#ffd43b"/>
+          </svg>`,
+      y: `<svg viewBox="0 0 160 160" class="w-full h-full">
+            <rect x="58" y="18" width="44" height="16" rx="4" fill="#ffffff" stroke="#f06595" stroke-width="3"/>
+            <path d="M80,22 V30 M76,26 H84" stroke="#fa5252" stroke-width="3"/>
+            <circle cx="80" cy="54" r="24" fill="#ffe8cc" stroke="#e8590c" stroke-width="2.5"/>
+            <circle cx="72" cy="52" r="3" fill="#212529"/><circle cx="88" cy="52" r="3" fill="#212529"/>
+            <path d="M74,62 Q80,68 86,62" fill="none" stroke="#fa5252" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="56,78 104,78 112,138 48,138" fill="#ffffff" stroke="#74c0fc" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M80,92 V108 M72,100 H88" stroke="#fa5252" stroke-width="4"/>
+          </svg>`
+    };
+
+    const LETTER_PRONUNCIATION = {
+      'a': 'a', 'ă': 'á', 'â': 'ớ', 'b': 'bờ', 'c': 'cờ', 'd': 'dờ', 'đ': 'đờ',
+      'e': 'e', 'ê': 'ê', 'g': 'gờ', 'h': 'hờ', 'i': 'i ngắn', 'k': 'ca', 'l': 'lờ',
+      'm': 'mờ', 'n': 'nờ', 'o': 'o', 'ô': 'ô', 'ơ': 'ơ', 'p': 'pờ', 'q': 'quy',
+      'r': 'rờ', 's': 'sờ', 't': 'tờ', 'u': 'u', 'ư': 'ư', 'v': 'vờ', 'x': 'xờ', 'y': 'y dài'
+    };
+
+    // Bảng ghép dấu thanh vào nguyên âm tiếng Việt
+    const TONE_MAP = {
+      'a': { ngang: 'a', huyen: 'à', sac: 'á', hoi: 'ả', nga: 'ã', nang: 'ạ' },
+      'ă': { ngang: 'ă', huyen: 'ằ', sac: 'ắ', hoi: 'ẳ', nga: 'ẵ', nang: 'ặ' },
+      'â': { ngang: 'â', huyen: 'ầ', sac: 'ấ', hoi: 'ẩ', nga: 'ẫ', nang: 'ậ' },
+      'e': { ngang: 'e', huyen: 'è', sac: 'é', hoi: 'ẻ', nga: 'ẽ', nang: 'ẹ' },
+      'ê': { ngang: 'ê', huyen: 'ề', sac: 'ế', hoi: 'ể', nga: 'ễ', nang: 'ệ' },
+      'i': { ngang: 'i', huyen: 'ì', sac: 'í', hoi: 'ỉ', nga: 'ĩ', nang: 'ị' },
+      'o': { ngang: 'o', huyen: 'ò', sac: 'ó', hoi: 'ỏ', nga: 'õ', nang: 'ọ' },
+      'ô': { ngang: 'ô', huyen: 'ồ', sac: 'ố', hoi: 'ổ', nga: 'ỗ', nang: 'ộ' },
+      'ơ': { ngang: 'ơ', huyen: 'ờ', sac: 'ớ', hoi: 'ở', nga: 'ỡ', nang: 'ợ' },
+      'u': { ngang: 'u', huyen: 'ù', sac: 'ú', hoi: 'ủ', nga: 'ũ', nang: 'ụ' },
+      'ư': { ngang: 'ư', huyen: 'ừ', sac: 'ứ', hoi: 'ử', nga: 'ữ', nang: 'ự' },
+      'y': { ngang: 'y', huyen: 'ỳ', sac: 'ý', hoi: 'ỷ', nga: 'ỹ', nang: 'ỵ' }
+    };
+
+    const TONE_MARK_DISPLAY = {
+      ngang: '',
+      huyen: 'ˋ',
+      sac: 'ˊ',
+      hoi: 'ˀ',
+      nga: '˜',
+      nang: '.'
+    };
+
+    function applyTone(letter, tone = 'ngang') {
+      if (TONE_MAP[letter] && TONE_MAP[letter][tone]) {
+        return TONE_MAP[letter][tone];
+      }
+      return letter;
+    }
+
+    // Dữ liệu 29 chữ cái Tiếng Việt (mỗi chữ cái dùng cho cả Màn 1 qua tranh và Màn 2 qua câu)
+    const ALPHABET_DATA = [
+      { id: 1, letter: 'a', prefix: 'c', suffix: ' hát', tone: 'ngang', fullWord: 'ca hát', spokenWord: 'ca hát', hint: 'Hoạt động dùng giọng để hát theo giai điệu.', distractors: ['ă', 'â', 'o'], sentence: 'Hà và Bi cùng nhau ca hát.' },
+      { id: 2, letter: 'ă', prefix: 'tr', suffix: 'ng', tone: 'ngang', fullWord: 'trăng', spokenWord: 'mặt trăng', hint: 'Vầng sáng trên bầu trời vào ban đêm.', distractors: ['a', 'â', 'u'], sentence: 'Mặt trăng đẹp làm sao.' },
+      { id: 3, letter: 'â', prefix: 'm', suffix: 't ong', tone: 'nang', fullWord: 'mật ong', spokenWord: 'mật ong', hint: 'Chất ngọt do ong làm ra từ mật hoa.', distractors: ['a', 'ă', 'ơ'], sentence: 'Mật ong rất ngọt.' },
+      { id: 4, letter: 'b', prefix: '', suffix: 'à', tone: 'ngang', fullWord: 'bà', spokenWord: 'bà', hint: 'Người sinh ra bố hoặc mẹ của bé, tóc bạc hiền hậu.', distractors: ['d', 'đ', 'p'], sentence: 'Buổi sáng, em cùng bà ra chợ mua bánh, mua bí đỏ và bông cải xanh.' },
+      { id: 5, letter: 'c', prefix: '', suffix: 'on cò', tone: 'ngang', fullWord: 'con cò', spokenWord: 'con cò', hint: 'Loài chim có cổ và chân dài, thường kiếm ăn ở ruộng nước.', distractors: ['o', 'e', 't'], sentence: 'Các bạn chơi trốn tìm cùng nhau.' },
+      { id: 6, letter: 'd', prefix: '', suffix: 'ây', tone: 'ngang', fullWord: 'dây', spokenWord: 'cuộn dây', hint: 'Sợi dài dùng để buộc hoặc nhảy dây.', distractors: ['đ', 'b', 'q'], sentence: 'Dũng đi dép đến trường.' },
+      { id: 7, letter: 'đ', prefix: '', suffix: 'u đủ', tone: 'ngang', fullWord: 'đu đủ', spokenWord: 'quả đu đủ', hint: 'Quả ruột màu cam ngọt mát, có nhiều hạt đen nhỏ bên trong.', distractors: ['d', 'b', 'p'], sentence: 'Đào đang đọc sách dưới đèn.' },
+      { id: 8, letter: 'e', prefix: 'b', suffix: '', tone: 'sac', fullWord: 'bé', spokenWord: 'em bé', hint: 'Em nhỏ đáng yêu đang ngồi chơi.', distractors: ['ê', 'c', 'o'], sentence: 'Bé Na nghe mẹ kể chuyện.' },
+      { id: 9, letter: 'ê', prefix: 'g', suffix: '', tone: 'sac', fullWord: 'gế', displayPrefix: 'gh', displaySuffix: '', spokenWord: 'cái ghế', hint: 'Đồ vật bằng gỗ dùng để ngồi học bài.', distractors: ['e', 'ô', 'ơ'], sentence: 'Bé ngồi trên ghế học bài.' },
+      { id: 10, letter: 'g', prefix: '', suffix: 'à', tone: 'ngang', fullWord: 'gà', spokenWord: 'con gà', hint: 'Con vật nuôi trong sân, có mào đỏ và biết gáy.', distractors: ['q', 'y', 'p'], sentence: 'Gà mẹ gọi đàn gà con.' },
+      { id: 11, letter: 'h', prefix: '', suffix: 'ổ', tone: 'ngang', fullWord: 'hổ', spokenWord: 'con hổ', hint: 'Chúa sơn lâm bộ lông màu cam có vằn đen.', distractors: ['k', 'n', 'm'], sentence: 'Hà hái hoa cùng mẹ.' },
+      { id: 12, letter: 'i', prefix: 'b', suffix: '', tone: 'ngang', fullWord: 'bi', spokenWord: 'viên bi', hint: 'Những viên tròn nhỏ bằng thủy tinh nhiều màu sắc.', distractors: ['y', 'l', 't'], sentence: 'Chị Mai đi tìm kim khâu.' },
+      { id: 13, letter: 'k', prefix: '', suffix: 'em', tone: 'ngang', fullWord: 'kem', spokenWord: 'que kem', hint: 'Món ăn lạnh ngọt mát có ốc quế giòn tan.', distractors: ['h', 'l', 'b'], sentence: 'Khánh kể chuyện về con khỉ.' },
+      { id: 14, letter: 'l', prefix: '', suffix: 'á', tone: 'ngang', fullWord: 'lá', spokenWord: 'chiếc lá', hint: 'Bộ phận màu xanh mọc trên cành cây.', distractors: ['i', 't', 'h'], sentence: 'Lan lau lá cây trong vườn.' },
+      { id: 15, letter: 'm', prefix: '', suffix: 'èo', tone: 'ngang', fullWord: 'mèo', spokenWord: 'con mèo', hint: 'Con vật nuôi trong nhà thích bắt chuột, kêu meo meo.', distractors: ['n', 'h', 'k'], sentence: 'Mẹ mua một bó hoa mai.' },
+      { id: 16, letter: 'n', prefix: 'quả ', suffix: 'a', tone: 'ngang', fullWord: 'quả na', spokenWord: 'quả na', hint: 'Quả vỏ xanh có nhiều mắt, ruột trắng ngọt thơm.', distractors: ['m', 'h', 'u'], sentence: 'Nam nhặt nón giúp bà.' },
+      { id: 17, letter: 'o', prefix: 'nh', suffix: '', tone: 'ngang', fullWord: 'nho', spokenWord: 'chùm nho', hint: 'Quả mọng màu tím mọc thành từng chùm ngọt lịm.', distractors: ['ô', 'ơ', 'a'], sentence: 'Con ong bay quanh khóm hoa.' },
+      { id: 18, letter: 'ô', prefix: 'c', suffix: ' bé', tone: 'ngang', fullWord: 'cô bé', spokenWord: 'cô bé', hint: 'Bạn gái nhỏ xinh mặc váy xanh buộc nơ.', distractors: ['o', 'ơ', 'ê'], sentence: 'Bố chở bé đi chơi bằng ô tô.' },
+      { id: 19, letter: 'ơ', prefix: 'b', suffix: '', tone: 'ngang', fullWord: 'bơ', spokenWord: 'quả bơ', hint: 'Quả vỏ xanh ruột vàng béo ngậy, có một hạt tròn to.', distractors: ['o', 'ô', 'a'], sentence: 'Cô treo cờ trước lớp.' },
+      { id: 20, letter: 'p', prefix: '', suffix: 'in', tone: 'ngang', fullWord: 'pin', spokenWord: 'cục pin', hint: 'Vật hình trụ nhỏ cung cấp điện cho đèn pin và đồ chơi.', distractors: ['b', 'q', 'd'], sentence: 'Bé Phương cất pin vào hộp.' },
+      { id: 21, letter: 'q', prefix: '', suffix: 'uả cam', tone: 'ngang', fullWord: 'quả cam', spokenWord: 'quả cam', hint: 'Quả tròn màu cam mọng nước, giàu vitamin C.', distractors: ['p', 'g', 'đ'], sentence: 'Quỳnh mang quả cam đến lớp.' },
+      { id: 22, letter: 'r', prefix: '', suffix: 'ổ', tone: 'ngang', fullWord: 'rổ', spokenWord: 'cái rổ', hint: 'Vật đan bằng tre hoặc nhựa dùng để đựng rau quả.', distractors: ['s', 'x', 'n'], sentence: 'Nam ra chợ mua gà ri, cá rô và rổ.' },
+      { id: 23, letter: 's', prefix: 'con ', suffix: 'óc', tone: 'ngang', fullWord: 'con sóc', spokenWord: 'con sóc', hint: 'Con vật nhỏ đuôi xù to, rất thích ăn hạt dẻ.', distractors: ['x', 'r', 'c'], sentence: 'Su và Sóc cùng chơi xích đu.' },
+      { id: 24, letter: 't', prefix: '', suffix: 'áo', tone: 'ngang', fullWord: 'táo', spokenWord: 'quả táo', hint: 'Quả tròn vỏ đỏ bóng giòn ngọt.', distractors: ['l', 'i', 'đ'], sentence: 'Tâm tặng bà một túi táo.' },
+      { id: 25, letter: 'u', prefix: 'xe l', suffix: '', tone: 'ngang', fullWord: 'xe lu', spokenWord: 'xe lu', hint: 'Loại xe công trình có bánh lăn bằng sắt to nặng để làm phẳng mặt đường.', distractors: ['ư', 'n', 'o'], sentence: 'Tú cất sách vào tủ.' },
+      { id: 26, letter: 'ư', prefix: 'th', suffix: '', tone: 'ngang', fullWord: 'thư', spokenWord: 'lá thư', hint: 'Phong bì có dán tem dùng để gửi lời hỏi thăm người thân ở xa.', distractors: ['u', 'ơ', 'ô'], sentence: 'Như gửi thư cho bà.' },
+      { id: 27, letter: 'v', prefix: '', suffix: 'ịt', tone: 'ngang', fullWord: 'vịt', spokenWord: 'con vịt', hint: 'Con vật có mỏ dẹt, chân có màng, bơi giỏi dưới ao.', distractors: ['u', 'y', 'r'], sentence: 'Vân và Việt cùng xem vịt bơi.' },
+      { id: 28, letter: 'x', prefix: '', suffix: 'e', tone: 'ngang', fullWord: 'xe', spokenWord: 'xe ô tô', hint: 'Phương tiện bốn bánh màu đỏ chở người đi trên đường.', distractors: ['s', 'k', 'r'], sentence: 'Xuân xếp xe vào góc lớp.' },
+      { id: 29, letter: 'y', prefix: '', suffix: ' tá', tone: 'ngang', fullWord: 'y tá', spokenWord: 'cô y tá', hint: 'Người mặc áo trắng đội mũ chữ thập đỏ chăm sóc bệnh nhân.', distractors: ['i', 'v', 'g'], sentence: 'Yến gặp cô y tá ở trường.' }
+    ];
+
+    /* =========================================================================
+       2. HÀM KIỂM TRA TIẾNG CHỨA CHỮ CÁI TIẾNG VIỆT (PHÂN BIỆT CHÍNH XÁC a/ă/â, e/ê, o/ô/ơ, u/ư, d/đ)
+       ========================================================================= */
+    const VIETNAMESE_CHAR_GROUPS = {
+      'a': /[aàáảãạ]/i,
+      'ă': /[ăằắẳẵặ]/i,
+      'â': /[âầấẩẫậ]/i,
+      'e': /[eèéẻẽẹ]/i,
+      'ê': /[êềếểễệ]/i,
+      'i': /[iìíỉĩị]/i,
+      'o': /[oòóỏõọ]/i,
+      'ô': /[ôồốổỗộ]/i,
+      'ơ': /[ơờớởỡợ]/i,
+      'u': /[uùúủũụ]/i,
+      'ư': /[ưừứửữự]/i,
+      'y': /[yỳýỷỹỵ]/i,
+      'đ': /đ/i,
+      'd': /d/i
+    };
+
+    function wordContainsVietnameseLetter(word, targetLetter) {
+      const cleanWord = word.replace(/[.,!?;:"'()]/g, '').toLowerCase();
+      const target = targetLetter.toLowerCase();
+
+      if (VIETNAMESE_CHAR_GROUPS[target]) {
+        return VIETNAMESE_CHAR_GROUPS[target].test(cleanWord);
+      }
+      return cleanWord.includes(target);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* =========================================================================
+       3. HỆ THỐNG ÂM THANH VỖ TAY & GIỌNG NỮ THUẦN VIỆT NHẤN NHÁ
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+    let viFemaleVoice = null;
+    let speechDelayTimer = null;
+    let speechQueueTimers = [];
+
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoices = voices.filter(v =>
+        v.lang.toLowerCase().includes('vi') ||
+        v.name.toLowerCase().includes('vietnam') ||
+        v.name.toLowerCase().includes('tiếng việt')
+      );
+
+      if (viVoices.length > 0) {
+        // Loại bỏ triệt để giọng nam (Nam Minh, An, Male, Man...)
+        const maleKeywords = ['nam', 'minh', 'male', 'man', 'boy', 'ông', 'anh', 'trai', 'an '];
+        const femaleKeywords = ['hoaimy', 'hoài my', 'linh', 'mai', 'lan', 'my', 'ngọc', 'thảo', 'hà', 'hương', 'female', 'woman', 'nu', 'nữ', 'google tiếng việt'];
+
+        const nonMaleVoices = viVoices.filter(v => {
+          const lower = v.name.toLowerCase();
+          return !maleKeywords.some(m => lower.includes(m));
+        });
+
+        const candidatePool = nonMaleVoices.length > 0 ? nonMaleVoices : viVoices;
+
+        viFemaleVoice = candidatePool.find(v =>
+          femaleKeywords.some(kw => v.name.toLowerCase().includes(kw))
+        ) || candidatePool[0];
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = initVoices;
+      initVoices();
+    }
+
+    function showVoiceHelp(message) {
+      const help = document.getElementById('voice-help');
+      if (!help) return;
+      help.textContent = message || '';
+      help.classList.toggle('hidden', !message);
+    }
+    function clearAllSpeechTimers() {
+      if (speechDelayTimer) {
+        clearTimeout(speechDelayTimer);
+        speechDelayTimer = null;
+      }
+      speechQueueTimers.forEach(t => clearTimeout(t));
+      speechQueueTimers = [];
+      if (window.GameAudio) window.GameAudio.stop();
+    }
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playClickSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(760, ctx.currentTime + 0.08);
+      gain.gain.setValueAtTime(0.16, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.09);
+    }
+
+    function playTingSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      // Tiếng chuông ting trong trẻo mở đầu
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1046.5, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1567.98, ctx.currentTime + 0.14);
+      gain.gain.setValueAtTime(0.24, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.42);
+
+      // Hiệu ứng tiếng vỗ tay hoan hô tổng hợp bằng Web Audio API
+      playApplauseSound();
+    }
+
+    function playApplauseSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const duration = 1.45;
+      const clapCount = 26;
+
+      for (let i = 0; i < clapCount; i++) {
+        const startTime = ctx.currentTime + (i / clapCount) * duration + Math.random() * 0.04;
+        const bufferSize = Math.floor(ctx.sampleRate * 0.075);
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let j = 0; j < bufferSize; j++) {
+          output[j] = (Math.random() * 2 - 1) * Math.exp(-j / (ctx.sampleRate * 0.018));
+        }
+
+        const whiteNoise = ctx.createBufferSource();
+        whiteNoise.buffer = noiseBuffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(950 + Math.random() * 650, startTime);
+        filter.Q.setValueAtTime(1.1, startTime);
+
+        const gain = ctx.createGain();
+        const peak = 0.14 + Math.random() * 0.1;
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.linearRampToValueAtTime(peak, startTime + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.075);
+
+        whiteNoise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        whiteNoise.start(startTime);
+        whiteNoise.stop(startTime + 0.08);
+      }
+    }
+
+    function playWrongSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const notes = [330, 261.63];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const start = ctx.currentTime + idx * 0.16;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.18, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.26);
+      });
+    }
+
+    function playVictoryFanfare() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const melody = [523.25, 659.25, 783.99, 1046.50];
+      melody.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        const start = ctx.currentTime + idx * 0.14;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.2, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.46);
+      });
+    }
+
+    function speakVietnamese(text, options = {}, onComplete = null) {
+      clearAllSpeechTimers();
+      if (!soundEnabled) return;
+      if (!('speechSynthesis' in window)) {
+        showVoiceHelp('Chưa có tệp âm thanh AI hoặc giọng tiếng Việt trên thiết bị.');
+        return;
+      }
+
+      const rate = typeof options === 'number' ? options : (options.rate || 0.90);
+      const pitch = typeof options === 'object' && options.pitch ? options.pitch : 1.28;
+
+      try {
+        window.speechSynthesis.cancel();
+        if (!viFemaleVoice) initVoices();
+        if (!viFemaleVoice) {
+          showVoiceHelp('Chưa có tệp âm thanh AI hoặc giọng tiếng Việt trên thiết bị.');
+          return;
+        }
+
+        const phrases = text
+          .split(/(?<=[,;!.?])\s+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        if (phrases.length === 0) return;
+
+        let idx = 0;
+        const speakNextPhrase = () => {
+          if (!soundEnabled) return;
+          if (idx >= phrases.length) {
+            if (typeof onComplete === 'function') onComplete();
+            return;
+          }
+
+          const phrase = phrases[idx];
+          const utter = new SpeechSynthesisUtterance(phrase);
+          utter.lang = 'vi-VN';
+
+          // Điều chỉnh nhịp điệu nhấn nhá rõ chữ cho giọng nữ thuần Việt
+          const isExcited = phrase.endsWith('!');
+          utter.rate = isExcited ? Math.min(rate + 0.02, 0.98) : rate;
+          utter.pitch = isExcited ? Math.min(pitch + 0.06, 1.38) : pitch;
+
+          if (viFemaleVoice) utter.voice = viFemaleVoice;
+
+          utter.onend = () => {
+            idx += 1;
+            if (idx < phrases.length) {
+              const pauseTimer = setTimeout(speakNextPhrase, 180);
+              speechQueueTimers.push(pauseTimer);
+            } else if (typeof onComplete === 'function') {
+              onComplete();
+            }
+          };
+
+          utter.onerror = () => {
+            showVoiceHelp('Không phát được giọng đọc tiếng Việt.');
+            if (typeof onComplete === 'function') onComplete();
+          };
+
+          window.speechSynthesis.speak(utter);
+        };
+
+        speakNextPhrase();
+      } catch (e) {
+        console.warn('SpeechSynthesis error:', e);
+      }
+    }
+
+    function speakGameVoice(clipKey, fallbackText, options = {}) {
+      clearAllSpeechTimers();
+      if (!soundEnabled) return;
+      showVoiceHelp('');
+      const fallback = () => speakVietnamese(fallbackText, options);
+      if (window.GameAudio && window.GameAudio.play(clipKey, fallback)) return;
+      fallback();
+    }
+    const PRAISE_TEXTS = [
+      'Giỏi quá! Con làm đúng rồi!',
+      'Tuyệt vời! Con tìm chính xác rồi!',
+      'Hoan hô! Con làm tốt lắm!',
+      'Chúc mừng con! Thật tuyệt!',
+      'Chính xác! Con giỏi quá!'
+    ];
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+      if (!soundEnabled) {
+        clearAllSpeechTimers();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } else {
+        playClickSound();
+      }
+    }
+
+    /* =========================================================================
+       4. TRẠNG THÁI TRÒ CHƠI & BẢNG VUÔNG 29 Ô (2 MÀN CHƠI RIÊNG BIỆT)
+       ========================================================================= */
+    let currentStage = 1; // 1 = Màn 1 (Qua tranh - 29 chữ cái), 2 = Màn 2 (Qua câu - 29 chữ cái)
+    let gameQuestions = [];
+    let currentIndex = 0;
+    let questionStatuses = []; // Mảng 29 phần tử: 'unanswered' | 'correct' | 'wrong'
+    let isLocked = false;
+    let selectedMode1Letter = null;
+    let selectedMode2Indices = new Set();
+    let nextQuestionTimer = null;
+
+    function buildStageQuestions(stageNum) {
+      // Mỗi màn gồm đầy đủ 29 lượt tương ứng 29 chữ cái Tiếng Việt
+      return ALPHABET_DATA.map((item) => {
+        if (stageNum === 1) {
+          const choices = shuffleArray([item.letter, ...item.distractors]);
+          return {
+            ...item,
+            mode: 1,
+            choices
+          };
+        } else {
+          const words = item.sentence.split(/\s+/);
+          const correctWordIndices = [];
+          words.forEach((w, idx) => {
+            if (wordContainsVietnameseLetter(w, item.letter)) {
+              correctWordIndices.push(idx);
+            }
+          });
+          return {
+            ...item,
+            mode: 2,
+            words,
+            correctWordIndices
+          };
+        }
+      });
+    }
+
+    function getStageScore() {
+      return questionStatuses.filter(st => st === 'correct').length;
+    }
+
+    function renderMiniGrid() {
+      const container = document.getElementById('mini-grid-cells');
+      const titleEl = document.getElementById('mini-grid-title');
+      if (!container) return;
+
+      titleEl.textContent = `Bảng 29 lượt (Màn ${currentStage})`;
+      container.innerHTML = '';
+
+      for (let i = 0; i < 29; i++) {
+        const status = questionStatuses[i] || 'unanswered';
+        const isCurrent = i === currentIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = i + 1;
+        btn.title = `Lượt ${i + 1}: chữ "${ALPHABET_DATA[i].letter}"`;
+
+        let bgClass = 'bg-[#dee2e6] text-[#495057] hover:bg-[#ced4da]';
+        if (status === 'correct') {
+          bgClass = 'bg-[#2f9e44] text-white hover:bg-[#2b8a3e]';
+        } else if (status === 'wrong') {
+          bgClass = 'bg-[#e03131] text-white hover:bg-[#c92a2a]';
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-[#f59f00] scale-110 z-10 font-black' : 'font-bold';
+        btn.className = `w-6 h-6 sm:w-6 sm:h-6 rounded-md text-[11px] flex items-center justify-center transition cursor-pointer ${bgClass} ${ringClass}`;
+        btn.onclick = () => jumpToQuestion(i);
+        container.appendChild(btn);
+      }
+    }
+
+    function jumpToQuestion(index) {
+      if (index < 0 || index >= gameQuestions.length) return;
+      playClickSound();
+      if (nextQuestionTimer) {
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = null;
+      }
+      clearAllSpeechTimers();
+      currentIndex = index;
+      renderCurrentQuestion();
+    }
+
+    function switchStage(stageNum) {
+      if (stageNum === currentStage && !document.getElementById('screen-game').classList.contains('hidden')) {
+        return;
+      }
+      startGame(stageNum);
+    }
+
+    function startGame(stageNum = 1) {
+      playClickSound();
+      currentStage = stageNum;
+      gameQuestions = buildStageQuestions(currentStage);
+      currentIndex = 0;
+      questionStatuses = Array(29).fill('unanswered');
+      isLocked = false;
+      selectedMode1Letter = null;
+      selectedMode2Indices = new Set();
+
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-end').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+
+      document.getElementById('btn-home-top').classList.remove('hidden');
+      document.getElementById('hud-spacer').classList.add('hidden');
+      document.getElementById('game-hud').classList.remove('hidden');
+      document.getElementById('btn-hint-top').classList.remove('hidden');
+
+      updateStageTabsHUD();
+      renderCurrentQuestion();
+    }
+
+    function updateStageTabsHUD() {
+      const btn1 = document.getElementById('hud-stage1-btn');
+      const btn2 = document.getElementById('hud-stage2-btn');
+      if (currentStage === 1) {
+        btn1.className = 'px-2.5 py-1 rounded-xl font-black text-xs sm:text-sm cursor-pointer bg-[#f59f00] text-white shadow-xs';
+        btn2.className = 'px-2.5 py-1 rounded-xl font-black text-xs sm:text-sm cursor-pointer text-[#7c2d12] hover:bg-[#fff3bf]';
+      } else {
+        btn2.className = 'px-2.5 py-1 rounded-xl font-black text-xs sm:text-sm cursor-pointer bg-[#2f9e44] text-white shadow-xs';
+        btn1.className = 'px-2.5 py-1 rounded-xl font-black text-xs sm:text-sm cursor-pointer text-[#7c2d12] hover:bg-[#fff3bf]';
+      }
+    }
+
+    function updateHUD() {
+      const total = gameQuestions.length;
+      const score = getStageScore();
+      const answeredCount = questionStatuses.filter(st => st !== 'unanswered').length;
+      document.getElementById('hud-q-num').textContent = currentIndex + 1;
+      document.getElementById('hud-score').textContent = score;
+      const pct = Math.max(3.4, (answeredCount / total) * 100);
+      document.getElementById('hud-progress-bar').style.width = `${pct}%`;
+      renderMiniGrid();
+    }
+
+    function renderCurrentQuestion() {
+      if (nextQuestionTimer) {
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = null;
+      }
+      clearAllSpeechTimers();
+
+      isLocked = false;
+      selectedMode1Letter = null;
+      selectedMode2Indices = new Set();
+
+      const q = gameQuestions[currentIndex];
+      updateHUD();
+
+      // Ẩn thông báo phản hồi, hộp gợi ý và nút chuyển câu tiếp
+      const toast = document.getElementById('feedback-toast');
+      toast.classList.add('hidden');
+      toast.className = 'hidden mt-4 px-5 py-2.5 rounded-2xl font-black text-base sm:text-xl text-center shadow-md animate-pop';
+
+      const hintBox = document.getElementById('hint-box');
+      hintBox.classList.add('hidden');
+      hintBox.innerHTML = '';
+
+      const submitBtn = document.getElementById('btn-submit-answer');
+      submitBtn.disabled = true;
+      submitBtn.classList.remove('hidden');
+
+      const retryBtn = document.getElementById('btn-retry-question');
+      retryBtn.classList.add('hidden');
+      retryBtn.classList.remove('flex');
+
+      const nextBtn = document.getElementById('btn-next-question');
+      nextBtn.classList.add('hidden');
+      nextBtn.classList.remove('flex');
+
+      const nextLabel = document.getElementById('btn-next-label');
+      const remaining = questionStatuses.filter(st => st === 'unanswered').length;
+      nextLabel.textContent = (remaining === 0) ? 'Xem kết quả' : 'Câu tiếp theo';
+
+      const banner = document.getElementById('question-banner');
+      const m1Area = document.getElementById('mode-1-area');
+      const m2Area = document.getElementById('mode-2-area');
+
+      if (q.mode === 1) {
+        banner.textContent = 'Màn 1 • Hãy quan sát tranh và tìm chữ cái còn thiếu nhé!';
+        m1Area.classList.remove('hidden');
+        m2Area.classList.add('hidden');
+        renderMode1(q);
+      } else {
+        banner.textContent = 'Màn 2 • Lắng nghe yêu cầu và tìm tiếng phù hợp nhé!';
+        m2Area.classList.remove('hidden');
+        m1Area.classList.add('hidden');
+        renderMode2(q);
+      }
+
+      // Phát giọng đọc tự động (Màn 1 không cần lời thoại, Màn 2 chỉ đọc "Hãy tìm chữ ...")
+      replayPromptAudio();
+    }
+
+    function replayPromptAudio() {
+      const q = gameQuestions[currentIndex];
+      if (!q) return;
+      clearAllSpeechTimers();
+      // Màn 1 (qua tranh) không cần lời thoại
+      if (q.mode === 1) return;
+
+      // Màn 2 chỉ đọc đúng yêu cầu "Hãy tìm chữ ...", không đọc cả câu
+      const letterSpoken = LETTER_PRONUNCIATION[q.letter] || q.letter;
+      speakGameVoice(`prompt_${q.id}`, `Hãy tìm chữ ${letterSpoken}.`, { rate: 0.92, pitch: 1.20 });
+    }
+
+    const STAGE1_PICTURE_DATA = {
+      a: { mask: 'c_  h_t', blanks: ['a', 'á'] }, 'ă': { mask: 'tr_ng', blanks: ['ă'] }, 'â': { mask: 'm_t ong', blanks: ['ậ'] },
+      b: { mask: '_à', blanks: ['b'] }, c: { mask: '_on _ò', blanks: ['c', 'c'] }, e: { mask: 'b_', blanks: ['é'] }, 'ê': { mask: 'gh_', blanks: ['ế'] },
+      o: { mask: 'nh_', blanks: ['o'] }, 'ô': { mask: 'c_ bé', blanks: ['ô'] }, d: { mask: '_ây', blanks: ['d'] }, 'đ': { mask: '_u _ủ', blanks: ['đ', 'đ'] },
+      'ơ': { mask: 'b_', blanks: ['ơ'] }, i: { mask: 'b_', blanks: ['i'] }, k: { mask: '_em', blanks: ['k'] }, h: { mask: '_ổ', blanks: ['h'] },
+      l: { mask: '_á', blanks: ['l'] }, u: { mask: 'xe l_', blanks: ['u'] }, 'ư': { mask: 'th_', blanks: ['ư'] }, m: { mask: '_èo', blanks: ['m'] },
+      n: { mask: 'quả _a', blanks: ['n'] }, g: { mask: '_à', blanks: ['g'] }, r: { mask: '_ổ', blanks: ['r'] }, s: { mask: 'con _óc', blanks: ['s'] },
+      t: { mask: '_áo', blanks: ['t'] }, v: { mask: '_ịt', blanks: ['v'] }, x: { mask: '_e', blanks: ['x'] }, y: { mask: '_ tá', blanks: ['y'] },
+      p: { mask: '_in', blanks: ['p'] }, q: { mask: '_uả cam', blanks: ['q'] }
+    };
+
+    const PICTURE_IMAGE_FILES = {
+      a: 'a.png', 'ă': 'aw.png', 'â': 'acirc.jpg', b: 'b.png', c: 'c.jpg', e: 'e.png', 'ê': 'ecirc.png', o: 'o.png', 'ô': 'ocirc.png',
+      d: 'd.png', 'đ': 'dd.png', 'ơ': 'ow.png', i: 'i.png', k: 'k.png', h: 'h.png', l: 'l.png', u: 'u.png', 'ư': 'uw.png',
+      m: 'm.png', n: 'n.png', g: 'g.png', r: 'r.png', s: 's.png', t: 't.png', v: 'v.png', x: 'x.png', y: 'y.png', p: 'p.png', q: 'q.png'
+    };
+
+    function toneOfCharacter(character) {
+      for (const tones of Object.values(TONE_MAP)) {
+        for (const [tone, glyph] of Object.entries(tones)) if (glyph === character) return tone;
+      }
+      return 'ngang';
+    }
+
+    function renderMode1WordDisplay(q, chosenLetter, status) {
+      const wordDisplay = document.getElementById('mode1-word-display');
+      const pictureData = STAGE1_PICTURE_DATA[q.letter];
+      if (pictureData) {
+        wordDisplay.style.display = 'block';
+        wordDisplay.style.textAlign = 'center';
+        wordDisplay.style.whiteSpace = 'pre-wrap';
+        let blankIndex = 0;
+        const colorClass = status === 'correct' ? 'border-[#2b8a3e] text-[#2b8a3e]' : status === 'wrong' ? 'border-[#e03131] text-[#e03131]' : 'border-[#f59f00] text-[#d9480f]';
+        wordDisplay.innerHTML = Array.from(pictureData.mask).map((character) => {
+          if (character !== '_') return character;
+          const answer = pictureData.blanks[blankIndex++] || q.letter;
+          let shown = '_';
+          if (chosenLetter) {
+            const answerCharacters = Array.from(answer);
+            const tone = toneOfCharacter(answerCharacters[0]);
+            shown = chosenLetter === q.letter ? answer : applyTone(chosenLetter, tone) + answerCharacters.slice(1).join('');
+          }
+          return `<span class="inline-flex min-w-[1em] justify-center border-b-4 ${chosenLetter ? colorClass : 'border-dashed border-[#fa5252] text-[#fa5252]'}">${shown}</span>`;
+        }).join('');
+        return;
+      }
+
+      wordDisplay.style.display = '';
+      wordDisplay.style.textAlign = '';
+      wordDisplay.style.whiteSpace = 'pre-wrap';
+      const pfx = q.displayPrefix !== undefined ? q.displayPrefix : q.prefix;
+      const sfx = q.displaySuffix !== undefined ? q.displaySuffix : q.suffix;
+      const toneMark = TONE_MARK_DISPLAY[q.tone || 'ngang'] || '';
+      let blankHtml = '';
+      if (!chosenLetter) {
+        blankHtml = `<span class="relative inline-flex flex-col items-center justify-end min-w-[46px] sm:min-w-[58px] border-b-4 border-dashed border-[#fa5252] text-[#fa5252] mx-1 leading-none">${toneMark ? `<span class="text-3xl sm:text-4xl font-black text-[#e03131] -mb-2 sm:-mb-3 select-none">${toneMark}</span>` : ''}<span>...</span></span>`;
+      } else {
+        const displayChar = applyTone(chosenLetter, q.tone || 'ngang');
+        const colorClass = status === 'correct' ? 'text-[#2b8a3e] border-[#2b8a3e]' : status === 'wrong' ? 'text-[#e03131] border-[#e03131]' : 'text-[#d9480f] border-[#f59f00]';
+        blankHtml = `<span class="inline-flex items-center justify-center min-w-[46px] sm:min-w-[58px] border-b-4 ${colorClass} mx-1 px-1 leading-none">${displayChar}</span>`;
+      }
+      wordDisplay.innerHTML = `${pfx ? `<span>${pfx}</span>` : ''}${blankHtml}${sfx ? `<span>${sfx}</span>` : ''}`;
+    }
+
+    /* ------------------ RENDER DẠNG 1: TÌM CHỮ QUA TRANH ------------------ */
+    function renderMode1(q) {
+      const imageFile = PICTURE_IMAGE_FILES[q.letter];
+      document.getElementById('mode1-illustration').innerHTML = imageFile
+        ? `<img src="./images/${imageFile}" alt="${q.spokenWord}" class="w-full h-full object-contain rounded-2xl" draggable="false">`
+        : (SVG_ART[q.letter] || '');
+      renderMode1WordDisplay(q, null, 'pending');
+
+      const flowerThemes = [
+        { petal: '#ff8787', stroke: '#f03e3e', center: '#fff5f5' },
+        { petal: '#ffd43b', stroke: '#f59f00', center: '#fff9db' },
+        { petal: '#da77f2', stroke: '#9c36b5', center: '#f8f0fc' },
+        { petal: '#69db7c', stroke: '#2b8a3e', center: '#ebfbee' }
+      ];
+
+      const flowersContainer = document.getElementById('mode1-flowers');
+      flowersContainer.innerHTML = '';
+
+      q.choices.forEach((letter, idx) => {
+        const theme = flowerThemes[idx % flowerThemes.length];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.letter = letter;
+        btn.className = 'flower-btn relative w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center cursor-pointer focus:outline-none';
+        btn.onclick = () => selectMode1Choice(letter, btn);
+
+        btn.innerHTML = `
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+            <g fill="${theme.petal}" stroke="${theme.stroke}" stroke-width="3">
+              <circle cx="60" cy="24" r="20"/>
+              <circle cx="94" cy="48" r="20"/>
+              <circle cx="82" cy="88" r="20"/>
+              <circle cx="38" cy="88" r="20"/>
+              <circle cx="26" cy="48" r="20"/>
+            </g>
+            <circle cx="60" cy="60" r="30" fill="${theme.center}" stroke="${theme.stroke}" stroke-width="2.5"/>
+          </svg>
+          <span class="flower-label absolute text-3xl sm:text-4xl font-black text-[#212529]">${letter}</span>
+          <span class="flower-badge hidden absolute -top-1 -right-1 w-8 h-8 rounded-full text-white font-black text-lg items-center justify-center shadow-md"></span>
+        `;
+
+        flowersContainer.appendChild(btn);
+      });
+    }
+
+    function selectMode1Choice(letter, btnEl) {
+      if (isLocked) return;
+      playClickSound();
+      selectedMode1Letter = letter;
+
+      document.querySelectorAll('#mode1-flowers .flower-btn').forEach(b => {
+        b.classList.remove('flower-selected');
+      });
+      btnEl.classList.add('flower-selected');
+
+      const q = gameQuestions[currentIndex];
+      renderMode1WordDisplay(q, letter, 'pending');
+
+      document.getElementById('btn-submit-answer').disabled = false;
+    }
+
+    /* ------------------ RENDER DẠNG 2: TÌM CHỮ QUA TIẾNG/TỪ ------------------ */
+    function renderMode2(q) {
+      document.getElementById('mode2-sentence-text').textContent = q.sentence;
+
+      const cloudsContainer = document.getElementById('mode2-word-clouds');
+      cloudsContainer.innerHTML = '';
+
+      q.words.forEach((word, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.className = 'cloud-word-btn px-5 py-3 sm:px-6 sm:py-3.5 text-xl sm:text-2xl font-black text-[#1864ab] cursor-pointer flex items-center gap-1.5';
+        btn.onclick = () => toggleMode2Word(idx, btn);
+
+        btn.innerHTML = `
+          <span>${word}</span>
+          <span class="word-badge hidden text-base sm:text-lg font-black"></span>
+        `;
+        cloudsContainer.appendChild(btn);
+      });
+    }
+
+    function toggleMode2Word(idx, btnEl) {
+      if (isLocked) return;
+      playClickSound();
+
+      if (selectedMode2Indices.has(idx)) {
+        selectedMode2Indices.delete(idx);
+        btnEl.classList.remove('cloud-word-selected');
+      } else {
+        selectedMode2Indices.add(idx);
+        btnEl.classList.add('cloud-word-selected');
+      }
+
+      document.getElementById('btn-submit-answer').disabled = selectedMode2Indices.size === 0;
+    }
+
+    /* =========================================================================
+       5. KHÓA ĐÁP ÁN, CHẤM ĐIỂM & PHẢN HỒI CỦA MÁY
+       ========================================================================= */
+    function submitAnswer() {
+      if (isLocked) return;
+      const q = gameQuestions[currentIndex];
+
+      if (q.mode === 1 && !selectedMode1Letter) return;
+      if (q.mode === 2 && selectedMode2Indices.size === 0) return;
+
+      isLocked = true;
+      const submitBtn = document.getElementById('btn-submit-answer');
+      submitBtn.classList.add('hidden');
+
+      let isCorrect = false;
+
+      if (q.mode === 1) {
+        isCorrect = (selectedMode1Letter === q.letter);
+
+        document.querySelectorAll('#mode1-flowers .flower-btn').forEach(btn => {
+          btn.disabled = true;
+          btn.classList.remove('flower-selected');
+          const ltr = btn.dataset.letter;
+          const badge = btn.querySelector('.flower-badge');
+
+          if (ltr === q.letter) {
+            btn.style.transform = 'scale(1.1)';
+            btn.style.filter = 'drop-shadow(0 0 12px rgba(47, 158, 68, 0.95))';
+            badge.textContent = '✓';
+            badge.classList.remove('hidden');
+            badge.classList.add('flex', 'bg-[#2f9e44]');
+          } else if (ltr === selectedMode1Letter && !isCorrect) {
+            btn.style.opacity = '0.45';
+            btn.classList.add('animate-shake');
+            badge.textContent = '✕';
+            badge.classList.remove('hidden');
+            badge.classList.add('flex', 'bg-[#e03131]');
+          } else {
+            btn.style.opacity = '0.45';
+          }
+        });
+
+        renderMode1WordDisplay(q, isCorrect ? q.letter : selectedMode1Letter, isCorrect ? 'correct' : 'wrong');
+
+        if (!isCorrect) {
+          setTimeout(() => {
+            renderMode1WordDisplay(q, q.letter, 'correct');
+          }, 950);
+        }
+      } else {
+        const correctSet = new Set(q.correctWordIndices);
+        isCorrect = (selectedMode2Indices.size === correctSet.size) &&
+                    [...selectedMode2Indices].every(i => correctSet.has(i));
+
+        document.querySelectorAll('#mode2-word-clouds .cloud-word-btn').forEach(btn => {
+          btn.disabled = true;
+          btn.classList.remove('cloud-word-selected');
+          const idx = Number(btn.dataset.index);
+          const badge = btn.querySelector('.word-badge');
+          const isWordTarget = correctSet.has(idx);
+          const wasPicked = selectedMode2Indices.has(idx);
+
+          if (isWordTarget) {
+            btn.classList.add('cloud-word-correct');
+            badge.textContent = '✓';
+            badge.classList.remove('hidden');
+          } else if (wasPicked && !isWordTarget) {
+            btn.classList.add('cloud-word-wrong', 'animate-shake');
+            badge.textContent = '✕';
+            badge.classList.remove('hidden');
+          } else {
+            btn.classList.add('cloud-word-dimmed');
+          }
+        });
+      }
+
+      const toast = document.getElementById('feedback-toast');
+      toast.classList.remove('hidden');
+      const retryBtn = document.getElementById('btn-retry-question');
+      retryBtn.classList.remove('hidden');
+      retryBtn.classList.add('flex');
+      const nextBtn = document.getElementById('btn-next-question');
+
+      if (isCorrect) {
+        questionStatuses[currentIndex] = 'correct';
+        updateHUD();
+
+        clearAllSpeechTimers();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+
+        const praiseIndex = Math.floor(Math.random() * PRAISE_TEXTS.length);
+        const praiseText = PRAISE_TEXTS[praiseIndex];
+        toast.textContent = `👏 ${praiseText} (+1 điểm ✓)`;
+        toast.classList.add('bg-[#dcfce7]', 'text-[#166534]', 'border-4', 'border-[#22c55e]');
+        // Phát chuông, vỗ tay và lời khen ngắn bằng giọng AI.
+        playTingSound();
+        speakGameVoice('praise_' + (praiseIndex + 1), praiseText, { rate: 0.96, pitch: 1.25 });
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.classList.add('flex');
+
+      } else {
+        questionStatuses[currentIndex] = 'wrong';
+        updateHUD();
+
+        toast.textContent = '💡 Thử lại nhé!';
+        toast.classList.add('bg-[#fee2e2]', 'text-[#991b1b]', 'border-4', 'border-[#ef4444]');
+        playWrongSound();
+        // Giọng nữ phát âm rõ ràng "Thử lại nhé!"
+        speakGameVoice('try_again', 'Thử lại nhé!', { rate: 0.92, pitch: 1.18 });
+
+        nextBtn.classList.remove('hidden');
+        nextBtn.classList.add('flex');
+
+      }
+    }
+
+    function showHint() {
+      playClickSound();
+      const q = gameQuestions[currentIndex];
+      if (!q) return;
+      const hintBox = document.getElementById('hint-box');
+      const letterSpoken = LETTER_PRONUNCIATION[q.letter] || q.letter;
+
+      if (q.mode === 1) {
+        const toneNote = q.tone && q.tone !== 'ngang' ? ` (chữ cái điền vào mang dấu ${q.tone})` : '';
+        hintBox.innerHTML = `💡 <b>Gợi ý cho bé:</b> ${q.hint}${toneNote}`;
+        hintBox.classList.remove('hidden');
+      } else {
+        const count = q.correctWordIndices.length;
+        hintBox.innerHTML = `💡 <b>Gợi ý cho bé:</b> Trong câu này có tất cả <span class="text-[#d9480f] font-black text-lg">${count}</span> tiếng chứa chữ cái cần tìm. Con hãy lắng nghe loa đọc lại nhé!`;
+        hintBox.classList.remove('hidden');
+        const clearPrompt = { c: 'Hãy tìm chữ cờ.', g: 'Hãy tìm chữ gờ.', p: 'Hãy tìm chữ p phở.', r: 'Hãy tìm chữ r.', x: 'Hãy tìm chữ xờ.' };
+        speakGameVoice(`prompt_${q.id}`, clearPrompt[q.letter] || `Hãy tìm chữ ${letterSpoken}.`, { rate: 0.92, pitch: 1.20 });
+      }
+    }
+
+    function retryCurrentQuestion() {
+      playClickSound();
+      if (nextQuestionTimer) {
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = null;
+      }
+      clearAllSpeechTimers();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      questionStatuses[currentIndex] = 'unanswered';
+      renderCurrentQuestion();
+    }
+
+    function advanceToNext() {
+      if (nextQuestionTimer) {
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = null;
+      }
+      clearAllSpeechTimers();
+
+      // Tìm lượt chưa làm tiếp theo; nếu đã làm hết 29 lượt thì kết thúc màn
+      let nextIdx = -1;
+      for (let offset = 1; offset <= gameQuestions.length; offset++) {
+        const candidate = (currentIndex + offset) % gameQuestions.length;
+        if (questionStatuses[candidate] === 'unanswered') {
+          nextIdx = candidate;
+          break;
+        }
+      }
+
+      if (nextIdx !== -1) {
+        currentIndex = nextIdx;
+        renderCurrentQuestion();
+      } else {
+        showEndScreen();
+      }
+    }
+
+    /* =========================================================================
+       6. MÀN HÌNH KẾT THÚC & ĐIỀU KIỆN ĐIỂM (>= 29 ĐIỂM)
+       ========================================================================= */
+    function showEndScreen() {
+      clearAllSpeechTimers();
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('game-hud').classList.add('hidden');
+      document.getElementById('btn-hint-top').classList.add('hidden');
+      document.getElementById('screen-end').classList.remove('hidden');
+
+      const total = gameQuestions.length;
+      const score = getStageScore();
+      document.getElementById('end-score-val').textContent = score;
+      document.getElementById('end-score-text').textContent = `${score} / ${total}`;
+      document.getElementById('end-subtitle').textContent =
+        currentStage === 1
+          ? 'Con đã hoàn thành Màn 1 (Tìm 29 chữ qua tranh)!'
+          : 'Con đã hoàn thành Màn 2 (Tìm 29 chữ qua câu)!';
+
+      const otherStage = currentStage === 1 ? 2 : 1;
+      document.getElementById('btn-other-stage-label').textContent =
+        otherStage === 2 ? 'Sang Màn 2 (Qua câu)' : 'Sang Màn 1 (Qua tranh)';
+
+      const titleEl = document.getElementById('end-title');
+      const msgEl = document.getElementById('end-result-message');
+      const badgeEl = document.getElementById('virtual-reward-badge');
+
+      if (score >= total) {
+        titleEl.textContent = 'Xuất sắc quá!';
+        msgEl.textContent = '🌟 Bạn tìm chữ rất giỏi! 🌟';
+        msgEl.className = 'text-xl sm:text-2xl font-black text-[#15803d]';
+        badgeEl.classList.remove('hidden');
+        playVictoryFanfare();
+        playApplauseSound();
+        speakGameVoice('finish_perfect', 'Bạn tìm chữ rất giỏi!', { rate: 0.95, pitch: 1.24 });
+        launchCelebrationConfetti(85);
+      } else {
+        titleEl.textContent = 'Chúc mừng con!';
+        msgEl.textContent = 'Hãy chơi lại để tìm thêm nhiều chữ hơn nhé!';
+        msgEl.className = 'text-lg sm:text-xl font-black text-[#d9480f]';
+        badgeEl.classList.add('hidden');
+        playVictoryFanfare();
+        playApplauseSound();
+        speakGameVoice('finish_practice', 'Hãy chơi lại để tìm thêm nhiều chữ hơn nhé!', { rate: 0.92, pitch: 1.18 });
+        launchCelebrationConfetti(35);
+      }
+    }
+
+    function launchCelebrationConfetti(count) {
+      const colors = ['#ff6b6b', '#ffd43b', '#51cf66', '#339af0', '#da77f2', '#ff922b'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece rounded-xs';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${2.2 + Math.random() * 2}s`;
+        piece.style.animationDelay = `${Math.random() * 0.7}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4800);
+      }
+    }
+
+    function restartCurrentStage() {
+      startGame(currentStage);
+    }
+
+    function playOtherStage() {
+      const nextStage = currentStage === 1 ? 2 : 1;
+      startGame(nextStage);
+    }
+
+    /* =========================================================================
+       7. ĐIỀU HƯỚNG MODAL HƯỚNG DẪN & TRANG CHỦ
+       ========================================================================= */
+    function openGuideModal() {
+      playClickSound();
+      document.getElementById('modal-guide').classList.remove('hidden');
+    }
+
+    function closeGuideModal() {
+      playClickSound();
+      document.getElementById('modal-guide').classList.add('hidden');
+    }
+
+    function confirmReturnHome() {
+      playClickSound();
+      document.getElementById('modal-confirm-home').classList.remove('hidden');
+    }
+
+    function closeConfirmHome() {
+      playClickSound();
+      document.getElementById('modal-confirm-home').classList.add('hidden');
+    }
+
+    function returnToStart() {
+      playClickSound();
+      if (nextQuestionTimer) {
+        clearTimeout(nextQuestionTimer);
+        nextQuestionTimer = null;
+      }
+      clearAllSpeechTimers();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.getElementById('modal-confirm-home').classList.add('hidden');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-end').classList.add('hidden');
+      document.getElementById('game-hud').classList.add('hidden');
+      document.getElementById('btn-home-top').classList.add('hidden');
+      document.getElementById('btn-hint-top').classList.add('hidden');
+      document.getElementById('hud-spacer').classList.remove('hidden');
+      document.getElementById('screen-start').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
