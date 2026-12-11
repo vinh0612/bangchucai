@@ -1,7 +1,7 @@
 (() => {
   const scriptUrl = document.currentScript?.src || window.location.href;
   const audioBase = new URL('./audio/', scriptUrl);
-  const audioVersion = '20261211-hoaimy-c-tone-v25';
+  const audioVersion = '20261211-hoaimy-c-natural-v30';
   const playbackRate = 0.9;
   let activeAudio = null;
 

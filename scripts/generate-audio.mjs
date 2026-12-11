@@ -73,7 +73,10 @@ function toSsml(entry) {
   const spokenText = sentences.map((sentence, index) => {
     let content = escapeXml(sentence.trim());
     if (entry.key === 'prompt_5') {
-      content = content.replace('cờ', '<phoneme alphabet="ipa" ph="kəː̀̏͡">cờ</phoneme>');
+      content = content.replace(
+        'chữ cờ',
+        'chữ<break time="80ms"/> <sub alias="kờ">cờ</sub>'
+      );
     }
     return `<s>${content}</s>${index < sentences.length - 1 ? '<break time="420ms"/>' : ''}`;
   }).join('');

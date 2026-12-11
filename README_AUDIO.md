@@ -24,7 +24,7 @@ Mở `gamebanchucai.html` để chơi. Nếu một MP3 chưa được tạo ho�
 
 
 
-Chỉ tạo lại câu đọc chữ c đã chỉnh phát âm theo âm /kəː/ cùng thanh huyền (cờ), giữ nguyên giọng Hoài My:
+Chỉ tạo lại câu đọc chữ c, dùng bí danh “kờ” và ngắt 80 ms trước âm này, giữ âm lượng/cao độ tự nhiên:
 
 ```powershell
 node .\scripts\generate-audio.mjs --corrected-prompts
