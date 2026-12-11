@@ -1629,7 +1629,7 @@
 
       // Màn 2 chỉ đọc đúng yêu cầu "Hãy tìm chữ ...", không đọc cả câu
       const letterSpoken = LETTER_PRONUNCIATION[q.letter] || q.letter;
-      speakGameVoice(`prompt_${q.id}`, `Hãy tìm chữ ${letterSpoken}.`, { rate: 0.92, pitch: 1.20 });
+      speakGameVoice(`prompt_${q.id}`, `Hãy tìm chữ ${letterSpoken}.`, { rate: 0.86, pitch: 1.20 });
     }
 
     const STAGE1_PICTURE_DATA = {
@@ -1644,7 +1644,7 @@
     };
 
     const PICTURE_IMAGE_FILES = {
-      a: 'a.png', 'ă': 'aw.png', 'â': 'acirc.jpg', b: 'b.png', c: 'c.jpg', e: 'e.png', 'ê': 'ecirc.png', o: 'o.png', 'ô': 'ocirc.png',
+      a: 'a.png', 'ă': 'aw.png', 'â': 'acirc.jpg', b: 'b.png', c: 'c.jpg', e: 'e.png', 'ê': 'ecirc.png', o: 'o.png', 'ô': 'ocirc-clean.png',
       d: 'd.png', 'đ': 'dd.png', 'ơ': 'ow.png', i: 'i.png', k: 'k.png', h: 'h.png', l: 'l.png', u: 'u.png', 'ư': 'uw.png',
       m: 'm.png', n: 'n.png', g: 'g.png', r: 'r.png', s: 's.png', t: 't.png', v: 'v.png', x: 'x.png', y: 'y.png', p: 'p.png', q: 'q.png'
     };
@@ -1929,7 +1929,7 @@
         hintBox.innerHTML = `💡 <b>Gợi ý cho bé:</b> Trong câu này có tất cả <span class="text-[#d9480f] font-black text-lg">${count}</span> tiếng chứa chữ cái cần tìm. Con hãy lắng nghe loa đọc lại nhé!`;
         hintBox.classList.remove('hidden');
         const clearPrompt = { c: 'Hãy tìm chữ cờ.', g: 'Hãy tìm chữ gờ.', p: 'Hãy tìm chữ p phở.', r: 'Hãy tìm chữ r.', x: 'Hãy tìm chữ xờ.' };
-        speakGameVoice(`prompt_${q.id}`, clearPrompt[q.letter] || `Hãy tìm chữ ${letterSpoken}.`, { rate: 0.92, pitch: 1.20 });
+        speakGameVoice(`prompt_${q.id}`, clearPrompt[q.letter] || `Hãy tìm chữ ${letterSpoken}.`, { rate: 0.86, pitch: 1.20 });
       }
     }
 
